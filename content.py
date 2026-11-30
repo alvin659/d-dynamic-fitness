@@ -1,36 +1,41 @@
 # Page copy for the D Dynamic Fitness site. build.py turns this into HTML.
-# Services and areas below are drafts based on the coach's Instagram content.
+# Photos are stills from Coach Don's own gym videos (Drive folder, November 2026).
 # Confirm with the client which services they actually offer and which areas they cover.
 
 IMG = {
-    "portrait": ("don-michael-ondiro-personal-trainer-nairobi.jpg", "Don Michael Ondiro, certified personal trainer in Nairobi, smiling in the gym", 1200, 1200),
-    "coach": ("coach-don-michael-ondiro-gym-nairobi.jpg", "Coach Don Michael Ondiro in a Nairobi gym", 1200, 1200),
-    "curl": ("dumbbell-curl-fitness-training-nairobi.jpg", "Dumbbell curl during fitness and weight training in Nairobi", 1200, 1200),
-    "mma_img": ("mma-training-striking-drill-nairobi.jpg", "MMA striking drill during a training session in Nairobi", 720, 1280),
-    "boxing_img": ("boxing-shadow-boxing-workout-nairobi.jpg", "Rooftop shadow boxing workout in Nairobi", 720, 1280),
-    "hundred_img": ("weight-loss-push-up-challenge-nairobi.jpg", "Push-up challenge for fat loss and fitness in Nairobi", 720, 1280),
-    "core": ("personal-trainer-nairobi-gym-core-training.jpg", "Personal trainer in Nairobi doing a core strength drill in the gym", 361, 640),
-    "turf": ("calisthenics-push-up-training-nairobi.jpg", "Calisthenics push-up training on gym turf in Nairobi", 360, 640),
-    "kick": ("jeet-kune-do-kick-training-nairobi.jpg", "Jeet Kune Do kick training session with a Nairobi martial arts coach", 361, 640),
-    "headstand": ("headstand-calisthenics-nairobi.jpg", "Coach Don holding a tripod headstand during calisthenics training in a Nairobi gym", 361, 640),
-    "onearm": ("one-arm-push-up-calisthenics-nairobi.jpg", "One arm push-up calisthenics challenge on a Nairobi rooftop", 361, 640),
-    "knuckle": ("bare-knuckle-push-up-challenge-nairobi.jpg", "Bare knuckle push-up challenge for martial arts conditioning in Nairobi", 361, 640),
-    "squat": ("strength-training-client-squat-nairobi.jpg", "Personal training client squatting 60 kg during a strength session in Nairobi", 361, 640),
-    "shadow": ("shadow-boxing-conditioning-nairobi.jpg", "Outdoor shadow boxing conditioning workout in Nairobi", 361, 640),
-    "mobility": ("mobility-stick-shoulder-training-nairobi.jpg", "Shoulder mobility drill with a training stick at a Nairobi gym", 1200, 1200),
-    "partner": ("partner-push-up-workout-nairobi-gym.jpg", "Partner push-up workout led by a Nairobi fitness coach", 361, 640),
-    "rooftop": ("bodyweight-push-up-rooftop-workout-nairobi.jpg", "Bodyweight push-up workout outdoors in Nairobi", 640, 360),
-    "pads": ("boxing-pad-work-session-nairobi.jpg", "Boxing pad work session with a client in Nairobi", 361, 640),
+    "portrait": ("coach-don-kettlebell-fitness-nairobi.jpg", "Coach Don Michael Ondiro, personal trainer in Nairobi, holding a kettlebell in the gym", 900, 1200),
+    "coach": ("coach-don-personal-trainer-nairobi.jpg", "Coach Don Michael Ondiro standing with a kettlebell on the gym turf in Nairobi", 900, 1200),
+    "curl": ("fitness-weight-training-kettlebell-curl-nairobi.jpg", "Kettlebell curl during fitness and weight training in Nairobi", 900, 1200),
+    "pt_img": ("personal-training-kettlebell-nairobi.jpg", "One-on-one personal training session with a kettlebell in Nairobi", 900, 1200),
+    "mma_img": ("mma-training-knee-strike-nairobi.jpg", "MMA knee strike drill during training in Nairobi", 900, 1200),
+    "aerobics_img": ("aerobics-cardio-jump-lunge-nairobi.jpg", "Jump lunge cardio drill on the gym turf in Nairobi", 900, 1200),
+    "kick": ("jeet-kune-do-high-kick-nairobi.jpg", "Jeet Kune Do high kick training in a Nairobi gym", 900, 1200),
+    "boxing_img": ("boxing-stance-training-nairobi.jpg", "Boxing stance and guard training in Nairobi", 900, 1200),
+    "pushup": ("calisthenics-push-up-challenge-nairobi.jpg", "Push-up challenge during calisthenics training in Nairobi", 900, 1200),
+    "wl_img": ("weight-loss-kettlebell-squat-nairobi.jpg", "Kettlebell squat for fat loss training in Nairobi", 900, 1200),
+    "squat": ("strength-goblet-squat-nairobi.jpg", "Goblet squat during strength and conditioning in Nairobi", 900, 1200),
+    "group_img": ("group-fitness-coach-don-nairobi.jpg", "Coach Don ready to start a group fitness session in Nairobi", 900, 1200),
+    "kids_img": ("kids-teens-martial-arts-nairobi.jpg", "Martial arts drill on the gym turf in Nairobi", 900, 1200),
+    "mobility": ("mobility-calf-stretch-nairobi.jpg", "Calf stretch and mobility work at a Nairobi gym", 900, 1200),
+    "row": ("kettlebell-row-back-day-nairobi.jpg", "Kettlebell deadlift on back day in Nairobi", 900, 1200),
+    "splitsq": ("split-squat-leg-day-nairobi.jpg", "Kettlebell split squat on leg day in Nairobi", 900, 1200),
+    "deadlift": ("kettlebell-deadlift-stance-nairobi.jpg", "Kettlebell hinge set-up with Coach Don in Nairobi", 900, 1200),
+    "lateral": ("lateral-lunge-athletic-legs-nairobi.jpg", "Lateral lunge for athletic legs in a Nairobi gym", 900, 1200),
+    "footwork": ("martial-arts-footwork-nairobi.jpg", "Martial arts footwork drill in Nairobi", 900, 1200),
+    "lunge": ("dumbbell-lunge-leg-training-nairobi.jpg", "Dumbbell lunge leg training in Nairobi", 900, 1200),
+    "backext": ("back-extension-warm-up-nairobi.jpg", "Back extension warm-up on the gym turf in Nairobi", 900, 1200),
+    "stance": ("fighting-stance-coach-don-nairobi.jpg", "Coach Don in a fighting stance in a Nairobi gym", 900, 1200),
 }
 
-GALLERY = ["portrait", "curl", "kick", "squat", "onearm", "pads", "coach", "mobility", "turf", "knuckle", "shadow", "partner", "core", "rooftop"]
+GALLERY = ["portrait", "kick", "curl", "squat", "mma_img", "pushup", "coach", "lunge", "row", "stance", "splitsq",
+           "aerobics_img", "boxing_img", "deadlift", "lateral", "footwork", "wl_img", "mobility", "backext", "pt_img"]
 
 # Main image for each training category
 CATEGORY_IMG = {
-    "personal-training": "coach", "fitness-training": "curl", "mma-training": "mma_img", "aerobics-cardio": "shadow",
-    "jeet-kune-do-martial-arts": "kick", "boxing-kickboxing-fitness": "boxing_img", "calisthenics-training": "headstand",
-    "weight-loss-training": "rooftop", "strength-conditioning": "squat", "group-fitness": "partner",
-    "kids-teens-fitness": "pads", "mobility-flexibility": "mobility",
+    "personal-training": "pt_img", "fitness-training": "curl", "mma-training": "mma_img", "aerobics-cardio": "aerobics_img",
+    "jeet-kune-do-martial-arts": "kick", "boxing-kickboxing-fitness": "boxing_img", "calisthenics-training": "pushup",
+    "weight-loss-training": "wl_img", "strength-conditioning": "squat", "group-fitness": "group_img",
+    "kids-teens-fitness": "kids_img", "mobility-flexibility": "mobility",
 }
 
 # ---------------------------------------------------------------- services

@@ -44,16 +44,59 @@
     document.querySelectorAll('video').forEach(function (o) { if (o !== e.target && !o.muted) o.pause(); });
   }, true);
 
-  // Contact form: compose a WhatsApp message (no backend needed)
-  var form = document.getElementById('contact-form');
-  if (form) {
+  // Booking form: validate, then open WhatsApp with the booking filled in (no backend needed)
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  var today = new Date();
+  var minDate = today.getFullYear() + '-' + pad(today.getMonth() + 1) + '-' + pad(today.getDate());
+  var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+  document.querySelectorAll('.book-form').forEach(function (form) {
+    var date = form.querySelector('[name="date"]');
+    var err = form.querySelector('.bf-error');
+    if (date) date.min = minDate;
+
+    function fail(msg, field) {
+      err.textContent = msg;
+      err.hidden = false;
+      if (field) { field.setAttribute('aria-invalid', 'true'); field.focus(); }
+    }
+
+    form.addEventListener('input', function (e) {
+      e.target.removeAttribute('aria-invalid');
+      err.hidden = true;
+    });
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var d = new FormData(form);
-      var msg = 'Hi Coach Don, my name is ' + d.get('name') + '.\n' +
-        'Service: ' + d.get('service') + '\nArea: ' + d.get('area') +
-        (d.get('goal') ? '\nGoal: ' + d.get('goal') : '');
-      window.open('https://wa.me/' + form.dataset.wa + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+      var name = (d.get('name') || '').trim();
+      var phone = (d.get('phone') || '').trim();
+      var digits = phone.replace(/[^0-9]/g, '');
+      if (!name) return fail('Please add your name.', form.querySelector('[name="name"]'));
+      if (digits.length < 9) return fail('Please add a phone number Coach Don can reach you on.', form.querySelector('[name="phone"]'));
+      if (!d.get('date')) return fail('Please pick a preferred date.', date);
+      if (d.get('date') < minDate) return fail('Please pick today or a later date.', date);
+
+      var p = d.get('date').split('-');
+      var dt = new Date(+p[0], +p[1] - 1, +p[2]);
+      var nice = DAYS[dt.getDay()] + ' ' + dt.getDate() + ' ' + MONTHS[dt.getMonth()] + ' ' + dt.getFullYear();
+      var goal = (d.get('goal') || '').trim();
+
+      var msg = 'Hi Coach Don, I would like to book a training session.\n\n' +
+        'Name: ' + name + '\n' +
+        'Phone: ' + phone + '\n' +
+        'Training: ' + d.get('training') + '\n' +
+        'Session type: ' + d.get('session') + '\n' +
+        'Level: ' + d.get('level') + '\n' +
+        'Area: ' + d.get('area') + '\n' +
+        'Preferred date: ' + nice + '\n' +
+        'Preferred time: ' + d.get('time') +
+        (goal ? '\nGoal: ' + goal : '');
+
+      var url = 'https://wa.me/' + form.dataset.wa + '?text=' + encodeURIComponent(msg);
+      var w = window.open(url, '_blank');
+      if (w) { w.opener = null; } else { window.location.href = url; }
     });
-  }
+  });
 })();

@@ -307,7 +307,7 @@ AREA_EXTRA = {
 <li><strong>Beginners</strong> who want a patient coach rather than a crowded gym.</li>
 </ul>"""),
             ("Making the most of apartment gyms and rooftops", """
-<p>Many Kilimani buildings have a small gym or rooftop space with a few dumbbells, a bench and maybe a pull-up bar. That is more than enough. Coach Don's own Instagram is full of workouts done on rooftops and in simple spaces: one-arm push-ups, bare-knuckle push-ups and shadow boxing. A good coach turns limited equipment into a hard, effective session.</p>
+<p>Many Kilimani buildings have a small gym or rooftop space with a few dumbbells, a bench and maybe a pull-up bar. That is more than enough. Coach Don's own training videos show how far one kettlebell and a bit of floor can go: full body sessions, leg days and push-up challenges. A good coach turns limited equipment into a hard, effective session.</p>
 <table>
 <thead><tr><th>Equipment available</th><th>What we can train</th></tr></thead>
 <tbody>

@@ -1,65 +1,51 @@
 # New service categories (MMA, fitness, weight loss, group fitness) and the video library.
-# Videos are Coach Don's own Instagram reels, re-encoded for the web.
+# Videos are Coach Don's own gym videos from the Drive folder, re-encoded for the web.
 
 # key: (file stem in /videos, title, description, upload date, ISO duration, orientation)
 VIDEOS = {
-    "squats": ("squats-leg-day-strength-training-nairobi", "Leg day squats with progressive overload",
-               "Coach Don takes a client through squats, from the 20 kg bar up to heavier sets, in a Nairobi gym.",
-               "2026-09-22", "PT1M", "v"),
-    "mma_speed": ("mma-striking-speed-drill-nairobi", "MMA striking speed drill: your POV facing speedy attacks",
-                  "Coach Don Michael Ondiro throws fast MMA-style strikes and kicks straight at the camera during a gym session in Nairobi.",
-                  "2026-09-17", "PT20S", "v"),
-    "mma_pads": ("mma-boxing-pad-work-nairobi", "MMA and boxing pad work on a Nairobi rooftop",
-                 "Live pad work session with a training partner: punches, kicks and footwork, coached by Don Michael Ondiro.",
-                 "2026-07-25", "PT29S", "v"),
-    "jkd_kicks": ("jeet-kune-do-kicks-nairobi", "Jeet Kune Do kicking drills: Just Listen",
-                  "Black-and-white Jeet Kune Do training video showing kicks, footwork and combinations by Coach Don in Nairobi.",
-                  "2026-10-03", "PT1M19S", "v"),
-    "shadow": ("shadow-boxing-rooftop-nairobi", "Shadow boxing on the rooftop: repetition breeds mastery",
-               "Use your space anywhere and anytime to do repetitions. Rooftop shadow boxing and striking practice in Nairobi.",
-               "2026-09-22", "PT22S", "v"),
-    "one_arm": ("one-arm-push-up-both-arms-nairobi", "The perfect one-arm push-up challenge (both sides)",
-                "Straight down, straight up, both arms. Coach Don demonstrates strict one-arm push-ups on each side.",
-                "2026-09-24", "PT22S", "v"),
-    "hundred": ("100-push-up-challenge-nairobi", "0 to 100 push-up challenge",
-                "100 push-ups a day keeps your weakness away. Coach Don takes on the 0 to 100 push-up challenge.",
-                "2026-09-23", "PT57S", "v"),
-    "gym_vars": ("gym-push-up-variations-challenge-nairobi", "Push-up challenge: only one person can do this",
-                 "Advanced push-up and dumbbell variations performed in a Nairobi gym. Another day, another push-up.",
-                 "2026-05-19", "PT39S", "v"),
-    "gym_endurance": ("gym-strength-endurance-workout-nairobi", "Strength and endurance gym workout",
-                      "Both physical and spiritual endurance are gifts from God. Take care of His temple. A gym strength and endurance session in Nairobi.",
-                      "2025-09-12", "PT37S", "v"),
-    "headstand": ("headstand-calisthenics-training-nairobi", "Tripod headstand: balance, control and core strength",
-                  "Coach Don Michael Ondiro sets up a tripod on the mat, lifts into a full headstand with legs straight overhead, then lowers with control. Calisthenics skill training in a Nairobi gym.",
-                  "2026-10-19", "PT19S", "v"),
-    "partner": ("partner-push-up-challenge-nairobi", "Partner push-up challenge (Hapa Pale)",
-                "Tag who you are trying this with. A fun partner push-up challenge for training with a friend.",
-                "2026-08-24", "PT33S", "v"),
+    "fullbody": ("full-body-kettlebell-session-nairobi", "Full body kettlebell session",
+                 "Coach Don talks through a full body workout with one kettlebell: squats, presses, hinges and rows, with form cues for every rep.",
+                 "2026-11-22", "PT1M41S", "v"),
+    "backday": ("back-day-kettlebell-session-nairobi", "Back day kettlebell session",
+                "A coached back day: warm-up on the mat, then kettlebell rows and deadlifts with cues on posture, grip and breathing.",
+                "2026-11-22", "PT2M16S", "v"),
+    "legday": ("leg-day-kettlebell-session-nairobi", "Leg day kettlebell session",
+               "A coached leg day: goblet squats, split squats, hinges, step-ups and calf work, explained set by set.",
+               "2026-11-22", "PT2M19S", "v"),
+    "athletic": ("athletic-legs-workout-nairobi", "Athletic legs workout",
+                 "Dumbbell lunges, lateral lunges and jumps for strong, athletic legs, filmed on the gym turf in Nairobi.",
+                 "2026-11-15", "PT28S", "v"),
+    "pushup": ("dynamic-push-up-challenge-nairobi", "Dynamic push-up challenge",
+               "Sets of 12, 10 and 8 push-up variations, both sides. Try it and see how far you get.",
+               "2026-11-26", "PT30S", "v"),
+    "tricep": ("dynamic-tricep-challenge-nairobi", "Dynamic tricep challenge",
+               "A bodyweight tricep challenge: 12, 10 and 8 reps of tricep push-up variations, both sides.",
+               "2026-11-26", "PT30S", "v"),
+    "martial": ("martial-arts-training-compilation-nairobi", "Martial arts training compilation",
+                "Strikes, kicks, knees and footwork from Coach Don's Jeet Kune Do and MMA training in Nairobi.",
+                "2026-11-26", "PT1M", "v"),
 }
 
-# Each video sits on the category it actually shows. Categories with no matching
-# footage yet (kids, mobility) use photos only until the client sends videos.
+# Each video sits on the category it shows. Kids & Teens and Mobility use photos only.
 VIDEO_FOR = {
-    "personal-training": ["squats", "gym_endurance"],
-    "fitness-training": ["squats", "gym_vars"],
-    "mma-training": ["mma_speed", "mma_pads"],
-    "aerobics-cardio": ["shadow"],
-    "jeet-kune-do-martial-arts": ["jkd_kicks"],
-    "boxing-kickboxing-fitness": ["mma_pads", "shadow"],
-    "calisthenics-training": ["headstand", "one_arm"],
-    "weight-loss-training": ["hundred"],
-    "strength-conditioning": ["squats", "gym_endurance"],
-    "group-fitness": ["partner"],
+    "personal-training": ["fullbody", "backday"],
+    "fitness-training": ["backday", "legday"],
+    "mma-training": ["martial"],
+    "aerobics-cardio": ["athletic"],
+    "jeet-kune-do-martial-arts": ["martial"],
+    "boxing-kickboxing-fitness": ["martial"],
+    "calisthenics-training": ["pushup", "tricep"],
+    "weight-loss-training": ["fullbody"],
+    "strength-conditioning": ["legday", "athletic"],
+    "group-fitness": ["pushup"],
     "kids-teens-fitness": [],
     "mobility-flexibility": [],
 }
-# Primary category for each video (used for the label on the Videos page)
+# Primary category for each video (used on the Videos page)
 VIDEO_CATEGORY = {
-    "squats": "fitness-training", "mma_speed": "mma-training", "mma_pads": "boxing-kickboxing-fitness",
-    "jkd_kicks": "jeet-kune-do-martial-arts", "shadow": "aerobics-cardio", "one_arm": "calisthenics-training", "headstand": "calisthenics-training",
-    "hundred": "weight-loss-training", "gym_vars": "fitness-training",
-    "gym_endurance": "strength-conditioning", "partner": "group-fitness",
+    "fullbody": "personal-training", "backday": "fitness-training", "legday": "strength-conditioning",
+    "athletic": "strength-conditioning", "pushup": "calisthenics-training", "tricep": "calisthenics-training",
+    "martial": "mma-training",
 }
 
 # Display order of all categories (existing + new)
@@ -93,8 +79,8 @@ NEW_SERVICES = [
 <li><strong>Clinch and takedown awareness:</strong> basic positions, balance and how to stay on your feet.</li>
 <li><strong>Fight conditioning:</strong> round-based intervals that build MMA-specific stamina.</li>
 </ul>"""),
-            ("Watch: speed and pad work", """
-<p>Both videos are from Coach Don's own training. The first puts you in front of fast strikes. The second is live pad work, the core of every MMA session, where the coach sets the pace, calls combinations and corrects technique as you go.</p>"""),
+            ("Watch: martial arts training", """
+<p>Strikes, knees, kicks and footwork from Coach Don's own Jeet Kune Do and MMA training. This is the kind of work every MMA session builds toward, one skill at a time.</p>"""),
             ("MMA training levels", """
 <table>
 <thead><tr><th>Level</th><th>Focus</th><th>Who it suits</th></tr></thead>
@@ -159,8 +145,8 @@ NEW_SERVICES = [
 <li><strong>Muscle-building principles:</strong> volume, intensity, tempo and recovery explained simply.</li>
 <li><strong>Gym etiquette and confidence:</strong> so the weights room never feels intimidating again.</li>
 </ul>"""),
-            ("Watch: squats and strength work", """
-<p>The first video is a real client session: squats with progressive overload, starting with the 20 kg bar and adding weight set by set while Don coaches her form. The second is Don's own training with push-up and dumbbell variations.</p>"""),
+            ("Watch: back day and leg day", """
+<p>Two full coached sessions with one kettlebell. Don explains every exercise as he goes: set-up, posture, breathing and the mistakes to avoid. It is exactly how he coaches clients one-on-one.</p>"""),
             ("A sample 4-day training split", """
 <table>
 <thead><tr><th>Day</th><th>Focus</th><th>Example exercises</th></tr></thead>
@@ -232,8 +218,8 @@ NEW_SERVICES = [
 <tr><td>Nutrition</td><td>A modest calorie deficit with plenty of protein</td><td>Fat loss happens in the kitchen. Training makes it look good.</td></tr>
 </tbody>
 </table>"""),
-            ("Watch: the 100 push-up challenge", """
-<p>Don's motto for this one: "100 push-ups a day keeps your weakness away." Small daily habits add up. Short bursts of movement through the day, like push-ups, squats and a lunchtime walk, burn more energy than most people expect.</p>"""),
+            ("Watch: a full body kettlebell session", """
+<p>One kettlebell, one plan, every major muscle. Full body sessions like this burn a lot of energy and keep your muscle while you lose fat, which is why they sit at the centre of every weight loss programme.</p>"""),
             ("What a weight loss programme looks like", """
 <ol>
 <li><strong>Starting point:</strong> measurements, photos, current habits and a realistic goal.</li>
@@ -297,8 +283,8 @@ NEW_SERVICES = [
 <tr><td>Youth martial arts groups</td><td>By arrangement</td><td>Teenagers and children learning discipline and fitness</td></tr>
 </tbody>
 </table>"""),
-            ("Watch: the partner challenge", """
-<p>Group sessions often finish with a challenge like this partner push-up drill. Competitive, a bit silly and hard work. Tag the person you would try it with.</p>"""),
+            ("Watch: the push-up challenge", """
+<p>Group sessions often finish with a challenge like this one: 12, 10 and 8 reps of push-up variations, both sides. Competitive, hard work and more fun with a partner. Tag the person you would try it with.</p>"""),
             ("What a group session looks like", """
 <ol>
 <li><strong>Team warm-up:</strong> movement games and mobility to get everyone going.</li>
@@ -353,8 +339,8 @@ NEW_SERVICES = [
 <tr><td>Low-impact cardio</td><td>Joint-friendly movements without jumping</td><td>Beginners, older adults and heavier clients</td></tr>
 </tbody>
 </table>"""),
-            ("Watch: rooftop shadow boxing", """
-<p>Non-stop shadow boxing is one of the cardio drills Don uses most. No equipment, any space, and your heart rate climbs within a minute. Cardio sessions mix this with aerobic circuits and intervals.</p>"""),
+            ("Watch: athletic legs", """
+<p>Lunges, lateral lunges and jumps, back to back. Your heart rate climbs within a minute and your legs get stronger at the same time. Cardio sessions mix drills like these with intervals and circuits.</p>"""),
             ("Benefits of aerobics and cardio training", """
 <ul>
 <li><strong>Stronger heart and lungs</strong> and better everyday stamina.</li>

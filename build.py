@@ -62,8 +62,8 @@ SVC = {s["slug"]: s for s in SERVICES}
 
 AREA_ADD = {"westlands": "fitness-training", "kilimani": "aerobics-cardio", "kileleshwa": "kids-teens-fitness",
             "lavington": "weight-loss-training", "karen": "group-fitness", "parklands": "mma-training"}
-AREA_VIDEO = {"westlands": "shadow", "kilimani": "one_arm", "kileleshwa": "jkd_kicks",
-              "lavington": "squats", "karen": "gym_endurance", "parklands": "partner"}
+AREA_VIDEO = {"westlands": "fullbody", "kilimani": "tricep", "kileleshwa": "martial",
+              "lavington": "backday", "karen": "athletic", "parklands": "pushup"}
 AREAS = []
 for a in content.AREAS:
     a = dict(a)
@@ -141,6 +141,7 @@ def business_schema():
         ],
         "founder": {"@id": B["site_url"] + "/#coach"},
         "sameAs": [u for u in (B["instagram"], B["threads"], B["facebook"]) if u],
+        "potentialAction": {"@type": "ReserveAction", "target": abs_url("book.html"), "name": "Book a training session"},
         "hasOfferCatalog": {
             "@type": "OfferCatalog",
             "name": "Fitness coaching services",
@@ -285,7 +286,7 @@ def header(root, active=""):
     <li><a href="{root}faq.html"{cls('faq')}>FAQ</a></li>
     <li><a href="{root}contact.html"{cls('contact')}>Contact</a></li>
    </ul>
-   <a class="btn btn-sm" href="{wa_link()}" target="_blank" rel="noopener">Book a Session</a>
+   <a class="btn btn-sm" href="{root}book.html">Book a Session</a>
   </nav>
  </div>
 </header>
@@ -302,7 +303,7 @@ def footer(root):
 <section class="cta-band">
  <div class="wrap cta-inner">
   <div><h2>Ready to train with Nairobi's most dynamic coach?</h2><p>Tell us your goal and we'll plan your first session.</p></div>
-  <div class="cta-btns"><a class="btn" href="{wa_link()}" target="_blank" rel="noopener">WhatsApp Coach Don</a><a class="btn btn-ghost" href="tel:{B['phone_e164']}">Call {B['phone_display']}</a></div>
+  <div class="cta-btns"><a class="btn" href="{root}book.html">Book a Session</a><a class="btn btn-ghost" href="tel:{B['phone_e164']}">Call {B['phone_display']}</a></div>
  </div>
 </section>
 <footer class="site-footer">
@@ -346,6 +347,63 @@ def faq_html(faqs, heading="Frequently Asked Questions"):
     return f'<section class="section faq"><div class="wrap narrow"><h2>{heading}</h2>{items}</div></section>'
 
 
+TIMES = ["Early morning (6am to 8am)", "Morning (8am to 11am)", "Afternoon (12pm to 4pm)", "Evening (5pm to 8pm)"]
+
+
+def booking_form(root, service=None, area=None, fid="book"):
+    """Booking form that opens WhatsApp with every detail filled in. No backend needed."""
+    def opt(v, sel):
+        return f'<option{" selected" if sel else ""}>{escape(v)}</option>'
+    svc = "".join(opt(s["name"], service == s["slug"]) for s in SERVICES) + opt("Not sure yet", False)
+    ar = "".join(opt(a["name"], area == a["slug"]) for a in AREAS) + opt("Other part of Nairobi", False)
+    tm = "".join(opt(t, False) for t in TIMES)
+    sess = "".join(
+        f'<label class="chip"><input type="radio" name="session" value="{v}"{" checked" if i == 0 else ""}><span>{v}</span></label>'
+        for i, v in enumerate(["One-on-one", "Partner", "Small group"]))
+    lvl = "".join(
+        f'<label class="chip"><input type="radio" name="level" value="{v}"{" checked" if i == 0 else ""}><span>{v}</span></label>'
+        for i, v in enumerate(["Beginner", "Some experience", "Advanced"]))
+    return f"""<form class="book-form" id="{fid}-form" data-wa="{B['phone_e164'].lstrip('+')}" novalidate>
+ <div class="bf-row">
+  <label>Full name<input name="name" required autocomplete="name" placeholder="Your name"></label>
+  <label>Phone number<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="07XX XXX XXX"></label>
+ </div>
+ <div class="bf-row">
+  <label>Training<select name="training">{svc}</select></label>
+  <label>Area<select name="area">{ar}</select></label>
+ </div>
+ <fieldset><legend>Session type</legend><div class="chips">{sess}</div></fieldset>
+ <fieldset><legend>Your level</legend><div class="chips">{lvl}</div></fieldset>
+ <div class="bf-row">
+  <label>Preferred date<input name="date" type="date" required></label>
+  <label>Preferred time<select name="time">{tm}</select></label>
+ </div>
+ <label><span>Your goal <span class="opt">(optional)</span></span><textarea name="goal" rows="3" placeholder="e.g. lose 8 kg, learn MMA, first pull-up"></textarea></label>
+ <p class="bf-error" role="alert" hidden></p>
+ <button class="btn btn-block bf-submit" type="submit"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Send booking on WhatsApp</button>
+ <p class="bf-note">Opens WhatsApp with your booking filled in. Coach Don replies to confirm your slot.</p>
+</form>"""
+
+
+def booking_section(root, title, sub, service=None, area=None, alt=False):
+    return f"""<section class="section book-section{' alt' if alt else ''}" id="book">
+ <div class="wrap book-grid">
+  <div class="book-copy">
+   <p class="eyebrow">Book a Session</p>
+   <h2>{title}</h2>
+   <p>{sub}</p>
+   <ol class="book-steps">
+    <li><b>Fill in the form</b><span>Takes under a minute.</span></li>
+    <li><b>Send it on WhatsApp</b><span>Your booking opens in WhatsApp, ready to send.</span></li>
+    <li><b>Coach Don confirms</b><span>He replies with your slot and where to meet.</span></li>
+   </ol>
+   <p class="book-alt">Prefer to talk? Call <a href="tel:{B['phone_e164']}">{B['phone_display']}</a></p>
+  </div>
+  <div class="book-card">{booking_form(root, service, area)}</div>
+ </div>
+</section>"""
+
+
 def map_html(query, title):
     src = B["map_embed"] if query is None else f"https://www.google.com/maps?q={quote(query)}&output=embed"
     return f'<div class="map"><iframe src="{src}" title="{escape(title)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>'
@@ -385,7 +443,7 @@ def page_home():
     meta = ("Certified personal trainer in Nairobi. Fitness and weight training, MMA, aerobics, boxing, calisthenics, weight loss "
             "and kids martial arts with Coach Don Michael Ondiro. Book on WhatsApp.")
     general_faqs = FAQS[:5]
-    showcase = ["squats", "mma_speed", "headstand", "jkd_kicks"]
+    showcase = ["fullbody", "martial", "pushup", "legday"]
     schema = [business_schema(), coach_schema(), website_schema(), faq_schema(general_faqs)] + [video_schema(k) for k in showcase] + [
         {"@type": "WebPage", "@id": B["site_url"] + "/#webpage", "url": B["site_url"] + "/", "name": title,
          "isPartOf": {"@id": B["site_url"] + "/#website"}, "about": {"@id": business_id()}, "dateModified": TODAY}]
@@ -394,7 +452,7 @@ def page_home():
     vids = "".join(f'<div class="reel">{video_tag(k, root)}<a class="reel-tag" href="services/{VIDEO_CATEGORY[k]}.html">{SVC[VIDEO_CATEGORY[k]]["short"]}</a></div>' for k in showcase)
     body = f"""
 <section class="hero hero-video">
- <video class="hero-bg" autoplay muted loop playsinline preload="metadata" poster="videos/push-up-variations-calisthenics-nairobi.jpg" aria-hidden="true">
+ <video class="hero-bg" autoplay muted loop playsinline preload="metadata" poster="videos/hero-poster.jpg" aria-hidden="true">
   <source src="videos/hero-loop.mp4" type="video/mp4">
  </video>
  <div class="hero-shade"></div>
@@ -403,11 +461,11 @@ def page_home():
    <p class="eyebrow">Certified Fitness &amp; Performance Coach &middot; Nairobi</p>
    <h1>Personal Trainer in Nairobi</h1>
    <p class="lead">Personal training, fitness, MMA, aerobics and martial arts with Coach {B['coach']}. One coach, a plan built for you, and sessions that move you forward every week.</p>
-   <div class="hero-btns"><a class="btn" href="{wa_link()}" target="_blank" rel="noopener">Book on WhatsApp</a><a class="btn btn-ghost" href="#categories">See Training</a></div>
+   <div class="hero-btns"><a class="btn" href="#book">Book a Session</a><a class="btn btn-ghost" href="#categories">See Training</a></div>
    <ul class="hero-stats"><li><b>12</b> training categories</li><li><b>6</b> Nairobi areas</li><li><b>JKD</b> &amp; MMA trained</li></ul>
   </div>
   <div class="hero-media">
-   <div class="phone"><video autoplay muted loop playsinline preload="metadata" poster="videos/mma-striking-speed-drill-nairobi.jpg" aria-label="Coach Don MMA striking drill"><source src="videos/hero-loop-vertical.mp4" type="video/mp4"></video></div>
+   <div class="phone"><video autoplay muted loop playsinline preload="metadata" poster="videos/athletic-legs-workout-nairobi.jpg" aria-label="Coach Don leg workout"><source src="videos/hero-loop-vertical.mp4" type="video/mp4"></video></div>
    <div class="badge-float">{logo_img(root, "badge-mark")}<span><b>Coach Don</b>Certified &middot; JKD &middot; MMA</span></div>
   </div>
  </div>
@@ -438,7 +496,7 @@ def page_home():
    <p class="eyebrow">Your Coach</p>
    <h2>Meet {B['coach']}</h2>
    <p>Don is a certified fitness and performance coach, a Jeet Kune Do and leisure MMA martial artist, and holds a BA in Economics. His students call him Sensei.</p>
-   <p>His rule for training: repetition breeds mastery. Use your space, anywhere and anytime. You can see it on his Instagram, from one-arm push-ups to 100 push-ups a day.</p>
+   <p>His rule for training: repetition breeds mastery. Use your space, anywhere and anytime. You can see it in his training videos, from kettlebell sessions to push-up challenges.</p>
    <ul class="ticks"><li>Certified fitness and performance coach</li><li>Jeet Kune Do and MMA</li><li>Fitness, calisthenics and conditioning</li></ul>
    <a class="btn btn-ghost" href="about.html">About Don</a>
   </div>
@@ -473,6 +531,7 @@ def page_home():
   </div>
  </div>
 </section>
+{booking_section(root, 'Book Your First Session', 'Pick your training, area, date and time. Your booking goes straight to Coach Don on WhatsApp.', alt=True)}
 {faq_html(general_faqs)}
 """
     write("index.html", head(title, meta, "", root, schema) + header(root, "home") + body + footer(root))
@@ -483,7 +542,7 @@ def page_about():
     title = f"About Coach {B['coach']} | Certified Personal Trainer & Jeet Kune Do Martial Artist in Nairobi | {B['name']}"
     meta = f"Meet {B['coach']}, certified fitness and performance coach, Jeet Kune Do and MMA martial artist, and founder of {B['name']} in Nairobi."
     crumbs = [("Home", ""), ("About", "about.html")]
-    schema = [business_schema(), coach_schema(), breadcrumb_schema(crumbs), video_schema("gym_endurance"),
+    schema = [business_schema(), coach_schema(), breadcrumb_schema(crumbs), video_schema("backday"),
               {"@type": "AboutPage", "url": abs_url("about.html"), "name": title, "mainEntity": {"@id": B["site_url"] + "/#coach"}}]
     body = f"""{crumbs_html(crumbs, root)}
 <section class="page-hero"><div class="wrap"><h1>About Coach {B['coach']}</h1><p class="lead">Certified personal trainer in Nairobi. Martial artist. Life in and around fitness.</p></div></section>
@@ -493,7 +552,7 @@ def page_about():
   <div>
    <h2>Who is Don Michael Ondiro?</h2>
    <p>Don Michael Ondiro is the coach behind {B['name']}. He is a certified fitness and performance coach, trains in Jeet Kune Do and leisure MMA, and holds a BA in Economics. He describes himself first as God-fearing, and his faith shows in the discipline and care he brings to coaching.</p>
-   <p>On Instagram, Don shares his own training: one-arm push-ups on both sides, bare-knuckle push-up challenges, kicking drills and the "100 push-ups a day keeps your weakness away" habit. He trains the same way he coaches.</p>
+   <p>Don films his own training and coaching sessions: kettlebell workouts, push-up and tricep challenges, and martial arts drills. He trains the same way he coaches.</p>
   </div>
  </div>
 </section>
@@ -521,7 +580,7 @@ def page_about():
    </ul>
    <p>Ready to start? Explore our <a href="services/index.html">training categories in Nairobi</a>, watch <a href="videos.html">Don's training videos</a> or see the <a href="areas/index.html">areas we serve</a>.</p>
   </div>
-  <div class="vid-single">{video_tag('gym_endurance', root)}</div>
+  <div class="vid-single">{video_tag('backday', root)}</div>
  </div>
 </section>
 """
@@ -575,7 +634,7 @@ def page_service(s):
     book = wa_link("Hi Coach Don, I am interested in " + s["name"] + ".")
     body = f"""{crumbs_html(crumbs, root)}
 <section class="page-hero svc-hero"><div class="wrap svc-hero-grid"><div><p class="eyebrow">{icon(s['slug'], 'eyebrow-ico')} Training &middot; Nairobi</p><h1>{s['h1']}</h1><p class="lead">{s['blurb']}</p>
-<div class="hero-btns"><a class="btn" href="{book}" target="_blank" rel="noopener">Book {s['short']}</a><a class="btn btn-ghost" href="tel:{B['phone_e164']}">Call {B['phone_display']}</a></div></div>
+<div class="hero-btns"><a class="btn" href="#book">Book {s['short']}</a><a class="btn btn-ghost" href="tel:{B['phone_e164']}">Call {B['phone_display']}</a></div></div>
 <figure class="svc-hero-img">{img_tag(s['img'], root, eager=True)}<span class="svc-hero-chip">{icon(s['slug'])}</span></figure></div></section>
 <section class="section">
  <div class="wrap content-grid">
@@ -591,12 +650,13 @@ def page_service(s):
    <div class="nap-card">
     <h3>Book {s['short']}</h3>
     <p><strong>{B['name']}</strong><br>{escape(address_line())}<br><a href="tel:{B['phone_e164']}">{B['phone_display']}</a><br>{B['hours']}</p>
-    <a class="btn btn-block" href="{book}" target="_blank" rel="noopener">WhatsApp Coach Don</a>
+    <a class="btn btn-block" href="#book">Book {s['short']}</a>
    </div>
    <div class="side-box"><h3>Other training</h3><ul>{''.join(f'<li><a href="{o["slug"]}.html">{o["short"]}</a></li>' for o in SERVICES if o["slug"] != s["slug"])}</ul></div>
   </aside>
  </div>
 </section>
+{booking_section(root, 'Book ' + s['short'] + ' in Nairobi', 'Pick your area, date and time. Your booking goes straight to Coach Don on WhatsApp.', service=s['slug'], alt=True)}
 {faq_html(s['faqs'], s['short'] + ' FAQs')}
 <section class="section alt"><div class="wrap"><div class="section-head"><h2>Other Training Categories</h2></div><div class="cat-grid">{rel_cards}</div></div></section>
 """
@@ -643,7 +703,7 @@ def page_area(a):
     book = wa_link("Hi Coach Don, I live in " + a["name"] + " and would like to book a session.")
     body = f"""{crumbs_html(crumbs, root)}
 <section class="page-hero"><div class="wrap"><p class="eyebrow">Areas We Serve &middot; Nairobi</p><h1>Personal Trainer in {a['name']}, Nairobi</h1><p class="lead">Certified coaching for {a['name']} residents, near {a['landmarks']}.</p>
-<div class="hero-btns"><a class="btn" href="{book}" target="_blank" rel="noopener">Book in {a['name']}</a></div></div></section>
+<div class="hero-btns"><a class="btn" href="#book">Book in {a['name']}</a></div></div></section>
 <section class="section">
  <div class="wrap content-grid">
   <article class="prose">
@@ -671,11 +731,12 @@ def page_area(a):
   <aside class="side">
    <figure class="side-img">{img_tag(svcs[0]['img'], root)}</figure>
    <div class="nap-card"><h3>{B['name']}</h3><p>{escape(address_line())}<br><a href="tel:{B['phone_e164']}">{B['phone_display']}</a><br>{B['hours']}</p>
-   <a class="btn btn-block" href="{book}" target="_blank" rel="noopener">WhatsApp Coach Don</a></div>
+   <a class="btn btn-block" href="#book">Book in {a['name']}</a></div>
    <div class="side-box"><h3>Other areas we serve</h3><ul>{other_areas}</ul></div>
   </aside>
  </div>
 </section>
+{booking_section(root, 'Book a Session in ' + a['name'], 'Choose your training, date and time. Your booking goes straight to Coach Don on WhatsApp.', area=a['slug'], alt=True)}
 {faq_html(faqs, 'Personal Training in ' + a['name'] + ': FAQs')}
 """
     write(path, head(title, meta, path, root, schema, og_img=svcs[0]["img"]) + header(root, "areas") + body + footer(root))
@@ -683,8 +744,8 @@ def page_area(a):
 
 def page_videos():
     root = ""
-    title = f"Training Videos | Watch MMA, Jeet Kune Do, Calisthenics & Fitness Workouts with a Nairobi Personal Trainer | {B['name']}"
-    meta = "Watch Coach Don Michael Ondiro's training videos from Nairobi: MMA striking, Jeet Kune Do kicks, one-arm push-ups, fitness workouts and partner challenges."
+    title = f"Training Videos | Watch Kettlebell, MMA, Jeet Kune Do & Calisthenics Workouts with a Nairobi Personal Trainer | {B['name']}"
+    meta = "Watch Coach Don Michael Ondiro's training videos from Nairobi: kettlebell sessions, martial arts drills, push-up and tricep challenges and leg workouts."
     crumbs = [("Home", ""), ("Videos", "videos.html")]
     schema = [business_schema(), breadcrumb_schema(crumbs)] + [video_schema(k) for k in VIDEOS]
     groups = ""
@@ -736,25 +797,17 @@ def page_faq():
 def page_contact():
     root = ""
     title = f"Contact {B['name']} | Book a Personal Trainer in Nairobi | Call or WhatsApp {B['phone_display']}"
-    meta = f"Book a session with {B['coach']}, personal trainer in Nairobi. Call or WhatsApp {B['phone_display']}, or send a message through the contact form."
+    meta = f"Book a session with {B['coach']}, personal trainer in Nairobi. Call or WhatsApp {B['phone_display']}, or send a booking through the form."
     crumbs = [("Home", ""), ("Contact", "contact.html")]
     schema = [business_schema(), breadcrumb_schema(crumbs),
               {"@type": "ContactPage", "url": abs_url("contact.html"), "name": title, "about": {"@id": business_id()}}]
-    opts = "".join(f"<option>{s['name']}</option>" for s in SERVICES)
-    area_opts = "".join(f"<option>{a['name']}</option>" for a in AREAS)
     areas = "".join(f'<li><a href="areas/{a["slug"]}.html">{a["name"]}</a></li>' for a in AREAS)
     main_svcs = "".join(f'<li><a href="services/{s["slug"]}.html">{s["name"]}</a></li>' for s in SERVICES[:4])
     body = f"""{crumbs_html(crumbs, root)}
-<section class="page-hero"><div class="wrap"><h1>Contact a Personal Trainer in Nairobi</h1><p class="lead">Tell us your goal and we'll reply on WhatsApp to arrange your first session.</p></div></section>
+<section class="page-hero"><div class="wrap"><h1>Contact a Personal Trainer in Nairobi</h1><p class="lead">Fill in the booking form and it opens in WhatsApp, ready to send to Coach Don.</p></div></section>
 <section class="section">
  <div class="wrap split split-top">
-  <form class="contact-form" id="contact-form" data-wa="{B['phone_e164'].lstrip('+')}">
-   <label>Your name<input name="name" required autocomplete="name"></label>
-   <label>Training category<select name="service">{opts}<option>Not sure yet</option></select></label>
-   <label>Area<select name="area">{area_opts}<option>Other part of Nairobi</option></select></label>
-   <label>Your goal<textarea name="goal" rows="4" placeholder="e.g. lose 8 kg, learn MMA, first pull-up"></textarea></label>
-   <button class="btn" type="submit">Send via WhatsApp</button>
-  </form>
+  <div class="book-card">{booking_form(root, fid="contact")}</div>
   <div>
    <div class="nap-card">
     <h2>{B['name']}</h2>
@@ -770,6 +823,22 @@ def page_contact():
     write("contact.html", head(title, meta, "contact.html", root, schema) + header(root, "contact") + body + footer(root))
 
 
+def page_book():
+    root = ""
+    title = f"Book a Personal Trainer in Nairobi | Fitness, MMA & Martial Arts Sessions with Coach Don | {B['name']}"
+    meta = f"Book a training session with {B['coach']} in Nairobi. Pick your training, area, date and time, and send your booking straight to WhatsApp."
+    crumbs = [("Home", ""), ("Book a Session", "book.html")]
+    schema = [business_schema(), breadcrumb_schema(crumbs),
+              {"@type": "WebPage", "url": abs_url("book.html"), "name": title, "about": {"@id": business_id()},
+               "potentialAction": {"@type": "ReserveAction", "target": abs_url("book.html"), "name": "Book a training session"}}]
+    body = f"""{crumbs_html(crumbs, root)}
+<section class="page-hero"><div class="wrap"><h1>Book a Training Session in Nairobi</h1><p class="lead">Choose your training, area, date and time. Your booking goes straight to Coach Don on WhatsApp.</p></div></section>
+{booking_section(root, "Your First Session Starts Here", "Every programme starts with an assessment, so beginners are welcome. Tell Don what you want and when you are free.")}
+{faq_html(FAQS[3:7], 'Before You Book')}
+"""
+    write("book.html", head(title, meta, "book.html", root, schema) + header(root, "book") + body + footer(root))
+
+
 def page_404():
     root = BASE_PATH
     body = f"""<section class="page-hero"><div class="wrap center"><h1>Page Not Found</h1><p class="lead">That page has moved or doesn't exist. Try one of these instead:</p>
@@ -780,13 +849,13 @@ def page_404():
 
 
 def sitemap_and_robots():
-    pages = {"": ["mma_speed", "headstand", "jkd_kicks", "hundred"], "about.html": ["gym_endurance"], "services/index.html": []}
+    pages = {"": ["fullbody", "martial", "pushup", "legday"], "about.html": ["backday"], "services/index.html": []}
     for s in SERVICES:
         pages[f"services/{s['slug']}.html"] = VIDEO_FOR.get(s["slug"], [])
     pages["areas/index.html"] = []
     for a in AREAS:
         pages[f"areas/{a['slug']}.html"] = [VIDEO_FOR[a["services"][0]][0]]
-    pages.update({"videos.html": list(VIDEOS), "gallery.html": [], "faq.html": [], "contact.html": []})
+    pages.update({"videos.html": list(VIDEOS), "gallery.html": [], "faq.html": [], "contact.html": [], "book.html": []})
     urls = ""
     for p, vk in pages.items():
         v = ""
@@ -819,6 +888,7 @@ if __name__ == "__main__":
     page_gallery()
     page_faq()
     page_contact()
+    page_book()
     page_404()
     n = sitemap_and_robots()
     print(f"Built {n} pages (+404) into {OUT}")
