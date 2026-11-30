@@ -132,6 +132,8 @@ SERVICE_EXTRA = {
     },
     "strength-conditioning": {
         "sections": [
+            ("Watch: squats and leg day", """
+<p>Coach Don calls heavy squats a long lasting foundation, and the videos here show why: barbell back squats, kettlebell leg day work and athletic lunges. Get strong in these and everything else, from sprinting to kicking, gets easier.</p>"""),
             ("The building blocks of athletic performance", """
 <p>Every sport demands a different mix of qualities, but all of them sit on the same foundation. Performance coaching works on each layer in order:</p>
 <ol>
@@ -221,6 +223,8 @@ SERVICE_EXTRA = {
     },
     "mobility-flexibility": {
         "sections": [
+            ("Watch: splits, lunges and leg day mobility", """
+<p>The splits videos show where steady flexibility work leads: Coach Don sinking into a full side split between two boxes. The leg day session and the walking lunges show the hip, hamstring and calf mobility that gets you there, built into real strength training.</p>"""),
             ("Signs you need mobility work", """
 <ul>
 <li>You cannot squat to parallel without your heels lifting or your back rounding.</li>

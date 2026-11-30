@@ -24,18 +24,20 @@ IMG = {
     "footwork": ("martial-arts-footwork-nairobi.jpg", "Martial arts footwork drill in Nairobi", 900, 1200),
     "lunge": ("dumbbell-lunge-leg-training-nairobi.jpg", "Dumbbell lunge leg training in Nairobi", 900, 1200),
     "backext": ("back-extension-warm-up-nairobi.jpg", "Back extension warm-up on the gym turf in Nairobi", 900, 1200),
+    "barbell": ("barbell-back-squat-nairobi.jpg", "Barbell back squat during a strength session in a Nairobi gym", 900, 1200),
+    "splits": ("splits-flexibility-coach-don-nairobi.jpg", "Coach Don Michael Ondiro in a full side split between two boxes in a Nairobi gym", 900, 1200),
     "stance": ("fighting-stance-coach-don-nairobi.jpg", "Coach Don in a fighting stance in a Nairobi gym", 900, 1200),
 }
 
-GALLERY = ["portrait", "kick", "curl", "squat", "mma_img", "pushup", "coach", "lunge", "row", "stance", "splitsq",
+GALLERY = ["portrait", "barbell", "splits", "kick", "curl", "squat", "mma_img", "pushup", "coach", "lunge", "row", "stance", "splitsq",
            "aerobics_img", "boxing_img", "deadlift", "lateral", "footwork", "wl_img", "mobility", "backext", "pt_img"]
 
 # Main image for each training category
 CATEGORY_IMG = {
     "personal-training": "pt_img", "fitness-training": "curl", "mma-training": "mma_img", "aerobics-cardio": "aerobics_img",
     "jeet-kune-do-martial-arts": "kick", "boxing-kickboxing-fitness": "boxing_img", "calisthenics-training": "pushup",
-    "weight-loss-training": "wl_img", "strength-conditioning": "squat", "group-fitness": "group_img",
-    "kids-teens-fitness": "kids_img", "mobility-flexibility": "mobility",
+    "weight-loss-training": "wl_img", "strength-conditioning": "barbell", "group-fitness": "group_img",
+    "kids-teens-fitness": "kids_img", "mobility-flexibility": "splits",
 }
 
 # ---------------------------------------------------------------- services

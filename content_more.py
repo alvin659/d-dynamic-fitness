@@ -24,9 +24,21 @@ VIDEOS = {
     "martial": ("martial-arts-training-compilation-nairobi", "Martial arts training compilation",
                 "Strikes, kicks, knees and footwork from Coach Don's Jeet Kune Do and MMA training in Nairobi.",
                 "2026-11-26", "PT1M", "v"),
+    "splits": ("splits-flexibility-training-nairobi", "Full splits between two boxes",
+               "Coach Don sinks into a full side split between two plyo boxes, showing the hip mobility his kicks rely on.",
+               "2026-11-15", "PT25S", "v"),
+    "splits_edit": ("splits-edit-flexibility-nairobi", "Splits edit",
+                    "A short edit of Coach Don's full splits, the end goal of steady flexibility work.",
+                    "2026-11-15", "PT13S", "v"),
+    "barbell_squat": ("barbell-squat-strength-foundation-nairobi", "Barbell back squats: a long lasting foundation",
+                      "Coach Don works through warm-ups, barbell back squats and dumbbell carries. Heavy compound lifts are the foundation everything else is built on.",
+                      "2026-10-19", "PT29S", "v"),
+    "pushup_orig": ("push-up-challenge-original-nairobi", "Push-up challenge, original cut",
+                    "The first cut of the dynamic push-up challenge: 12, 10 and 8 reps of push-up variations, both sides.",
+                    "2026-11-26", "PT30S", "v"),
 }
 
-# Each video sits on the category it shows. Kids & Teens and Mobility use photos only.
+# Each video sits on the category it shows.
 VIDEO_FOR = {
     "personal-training": ["fullbody", "backday"],
     "fitness-training": ["backday", "legday"],
@@ -35,17 +47,18 @@ VIDEO_FOR = {
     "jeet-kune-do-martial-arts": ["martial"],
     "boxing-kickboxing-fitness": ["martial"],
     "calisthenics-training": ["pushup", "tricep"],
-    "weight-loss-training": ["fullbody"],
-    "strength-conditioning": ["legday", "athletic"],
-    "group-fitness": ["pushup"],
-    "kids-teens-fitness": [],
-    "mobility-flexibility": [],
+    "weight-loss-training": ["fullbody", "pushup_orig"],
+    "strength-conditioning": ["barbell_squat", "legday", "athletic"],
+    "group-fitness": ["pushup_orig", "tricep"],
+    "kids-teens-fitness": ["martial"],
+    "mobility-flexibility": ["splits", "splits_edit", "legday", "athletic"],
 }
 # Primary category for each video (used on the Videos page)
 VIDEO_CATEGORY = {
     "fullbody": "personal-training", "backday": "fitness-training", "legday": "strength-conditioning",
     "athletic": "strength-conditioning", "pushup": "calisthenics-training", "tricep": "calisthenics-training",
-    "martial": "mma-training",
+    "martial": "mma-training", "splits": "mobility-flexibility", "splits_edit": "mobility-flexibility",
+    "pushup_orig": "group-fitness", "barbell_squat": "strength-conditioning",
 }
 
 # Display order of all categories (existing + new)
