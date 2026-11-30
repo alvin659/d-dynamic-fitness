@@ -12,27 +12,27 @@ A static site for Coach Don Michael Ondiro (@d_dynamicfitness_), personal traine
    - `CATEGORY_IMG` in `content.py`: the main photo for each category
 4. Run `python build.py`. All pages, the schema, `sitemap.xml` (with video entries) and `robots.txt` are regenerated.
 
-## Site map (26 pages + 404)
-- Home, About, Videos, Gallery, FAQ, Contact
+## Site map (27 pages + 404)
+- Home, About, Book, Videos, Gallery, FAQ, Contact
 - 12 training categories under `/services/`:
-  - Personal Training, Gym & Weight Training, MMA, Aerobics & Cardio
+  - Personal Training, Fitness & Weight Training, MMA, Aerobics & Cardio
   - Jeet Kune Do, Boxing & Kickboxing, Calisthenics, Weight Loss
   - Strength & Conditioning, Group & Partner, Kids & Teens, Mobility
 - 6 area pages under `/areas/`: Westlands, Kilimani, Kileleshwa, Lavington, Karen, Parklands
 
 ## Brand
-- `assets/logo-mark.svg`: logo mark (a "D" with a lightning bolt and speed lines). Also used as `favicon.svg`.
-- `assets/logo-mark-512.png`: used as the logo in the schema. `apple-touch-icon.png`.
-- `assets/og-image.jpg`: 1200×630 social share card.
+- `assets/logo-mark.png` (512px), `logo-mark-160.png`, `favicon.png`, `apple-touch-icon.png`: the circular D emblem cut from the client's logo.
+- `assets/logo-full.jpg`: the full D-Dynamic Fitness logo. `assets/og-image.jpg`: 1200x630 social share card.
 
-## Videos
-There are 11 Instagram reels in `/videos/`, re-encoded to 720p H.264 (about 97 MB total), each with a poster image. Ten are Coach Don's own; the squat session was posted by his client @valen_qalen_fit and tags him.
-- `VIDEO_FOR` in `content_more.py` decides which videos appear on each category page, and `VIDEO_CATEGORY` decides where each one sits on the Videos page. Kids & Teens and Mobility have no matching footage yet, so they use photos until the client sends videos.
-- On desktop, hovering a category card plays a muted preview of that category's video.
-- Players use `preload="none"`, so a reel only downloads when someone presses play.
-- The hero uses two short muted loops: `hero-loop.mp4` (2.5 MB) and `hero-loop-vertical.mp4` (0.7 MB).
-- Every video has VideoObject schema and an entry in the video sitemap.
-- If hosting bandwidth matters, put the videos on a CDN, or on YouTube and embed them from there.
+## Media
+All photos and videos are Coach Don's own footage from the green turf gym (client Drive folder "Don", November 2026). The rooftop photo shoots and the splits videos from that folder are not used.
+- `/videos/`: 7 videos re-encoded to 720p H.264, each with a poster: full body, back day and leg day kettlebell sessions, athletic legs, push-up challenge, tricep challenge, martial arts compilation. Plus `hero-loop.mp4`, `hero-loop-vertical.mp4` and `hero-poster.jpg`.
+- `/images/`: 22 stills (900x1200) taken from those videos, cropped above the burned-in subtitles.
+- `VIDEO_FOR` in `content_more.py` decides which videos appear on each category page, `VIDEO_CATEGORY` decides where each sits on the Videos page. Kids & Teens and Mobility use photos only.
+- Players use `preload="none"`, so a video only downloads when someone presses play. Every video has VideoObject schema and a video sitemap entry.
+
+## Booking form
+`booking_form()` in `build.py` renders the form on `book.html`, the home page, Contact, and every training and area page (with that training or area preselected). It collects name, phone, training, area, session type, level, date, time and goal, then `assets/main.js` opens WhatsApp to the business number with the booking filled in. No backend needed.
 
 ## On-page SEO (from the playbook)
 - **Titles:** BEST + category + city + services + near me. **H1:** category + city. **H2s:** services.
