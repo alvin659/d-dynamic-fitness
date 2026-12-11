@@ -107,7 +107,7 @@ SERVICES = [
         "img": "onearm",
         "blurb": "Master push-ups, pull-ups, dips and advanced skills like the one-arm push-up with structured bodyweight progressions.",
         "title": "BEST Calisthenics Coach Nairobi | Bodyweight Training, Push-up & Pull-up Programmes near me at D Dynamic Fitness",
-        "meta": "Calisthenics coaching in Nairobi. Build real strength with bodyweight training, from your first full push-up to the one-arm push-up. Train with Don Michael Ondiro.",
+        "meta": "Calisthenics coaching in Nairobi. Build real strength with bodyweight training, from your first full push-up to the one-arm push-up.",
         "h1": "Calisthenics Coach in Nairobi: Bodyweight Strength Training",
         "intro": [
             "Calisthenics is strength training with the one piece of equipment you always have: your own body. Done properly, it builds usable strength, better joint health and a physique that moves as good as it looks.",
@@ -159,7 +159,7 @@ SERVICES = [
         "img": "kick",
         "blurb": "Learn Jeet Kune Do and MMA-style striking for self-defence, coordination and fight-ready conditioning.",
         "title": "BEST Jeet Kune Do Classes Nairobi | Martial Arts Fitness, MMA & Self-Defence Training near me at D Dynamic Fitness",
-        "meta": "Jeet Kune Do and martial arts fitness training in Nairobi. Learn practical striking, kicks and self-defence while building fight-ready conditioning with coach Don.",
+        "meta": "Jeet Kune Do and martial arts training in Nairobi. Learn practical striking, kicks and self-defence while building fight-ready conditioning.",
         "h1": "Jeet Kune Do & Martial Arts Training in Nairobi",
         "intro": [
             "Jeet Kune Do is the martial art and philosophy developed by Bruce Lee. It focuses on what works: direct strikes, efficient movement, and adapting to whatever is in front of you. It is one of the most practical systems you can learn for self-defence.",
@@ -206,7 +206,7 @@ SERVICES = [
         "img": "core",
         "blurb": "Athlete-style strength and conditioning for sport, performance and getting strong.",
         "title": "BEST Sport Performance, Strength & Conditioning Coach Nairobi | Athletic Performance Training & Sports Fitness near me at D Dynamic Fitness",
-        "meta": "Sport performance, strength and conditioning coach in Nairobi. Performance training for athletes, footballers and active adults: power, speed, strength and injury resilience.",
+        "meta": "Sport performance and strength coach in Nairobi. Training for athletes, footballers and active adults: power, speed, strength and injury resilience.",
         "h1": "Sport Performance, Strength & Conditioning in Nairobi",
         "intro": [
             "Strength and conditioning is how athletes prepare their bodies for sport: more power, more speed, more endurance and fewer injuries. You do not need to be a professional athlete to benefit from training like one.",
@@ -233,7 +233,7 @@ SERVICES = [
 </table>"""),
             ("How programmes are structured", """
 <p>Training runs in blocks of four to six weeks. Each block has a clear focus, such as building a base, increasing strength or peaking for a season, and ends with a quick retest so you can see the progress in numbers.</p>
-<p>Strength coaching pairs well with <a href="{root}services/mobility-flexibility.html">mobility and flexibility training</a> for recovery, and with <a href="{root}services/personal-training.html">one-on-one personal training</a> if you prefer every session fully coached.</p>"""),
+<p>Carrying an old injury? Begin with <a href="{root}services/injury-prevention-rehab.html">injury prevention and rehabilitation</a> and move into full performance work once it is settled. Strength coaching also pairs well with <a href="{root}services/mobility-flexibility.html">mobility and flexibility training</a> for recovery, and with <a href="{root}services/personal-training.html">one-on-one personal training</a> if you prefer every session fully coached.</p>"""),
         ],
         "faqs": [
             ("Do you train teams as well as individuals?", "Yes, by arrangement. Contact D Dynamic Fitness on WhatsApp to discuss team or small-group performance sessions."),
@@ -306,6 +306,7 @@ SERVICES = [
 </tbody>
 </table>"""),
             ("Mobility versus stretching", """
+<p>If a specific injury is behind the stiffness, start with <a href="{root}services/injury-prevention-rehab.html">injury prevention and rehabilitation training</a> instead, then come back to general mobility once you are cleared.</p>
 <p>Stretching makes a muscle longer for a moment. Mobility training teaches your body to control that new range, which is why the results last. Sessions combine both, with an emphasis on active control.</p>
 <p>Mobility work makes every other service work better, especially <a href="{root}services/calisthenics-training.html">calisthenics</a> and <a href="{root}services/strength-conditioning.html">strength and conditioning</a>.</p>"""),
         ],

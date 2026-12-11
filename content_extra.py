@@ -34,6 +34,7 @@ SERVICE_EXTRA = {
 <li><strong>Water first:</strong> most people are under-hydrated, especially in the dry season.</li>
 <li><strong>Consistency over perfection:</strong> a good week beats a perfect day followed by giving up.</li>
 </ol>
+<p>Travelling, or away from Nairobi for a stretch? <a href="{root}services/online-training.html">Online training</a> keeps the same plan running while you are gone.</p>
 <p>Want to go beyond the basics? Pair personal training with <a href="{root}services/calisthenics-training.html">calisthenics coaching</a> to build relative strength, or <a href="{root}services/boxing-kickboxing-fitness.html">boxing fitness</a> for high-energy conditioning.</p>"""),
             ("Checklist: getting the most from personal training", """
 <ul class="ticks">
@@ -276,7 +277,7 @@ AREA_EXTRA = {
 <li><strong>After-work boxing rounds</strong> to burn off the stress of the day.</li>
 </ul>"""),
             ("Beat the Waiyaki Way traffic", """
-<p>Anyone who commutes through Westlands knows that traffic can wreck an evening workout plan. Training early, before roads around the Westlands roundabout and Mpaka Road fill up, is the most reliable way to stay consistent. If you train in the evening, scheduling a little later, once the rush has eased, often works better than fighting the jam.</p>"""),
+<p>Westlands clients who travel for work often keep <a href="{root}services/online-training.html">online coaching</a> running between trips, so the plan does not stop at the airport. Anyone who commutes through Westlands knows that traffic can wreck an evening workout plan. Training early, before roads around the Westlands roundabout and Mpaka Road fill up, is the most reliable way to stay consistent. If you train in the evening, scheduling a little later, once the rush has eased, often works better than fighting the jam.</p>"""),
             ("A training week for a busy Westlands professional", """
 <table>
 <thead><tr><th>Day</th><th>Session</th><th>Length</th></tr></thead>
@@ -391,7 +392,7 @@ AREA_EXTRA = {
 </ol>
 <p>See our <a href="{root}services/mobility-flexibility.html">mobility and flexibility training</a> and <a href="{root}services/personal-training.html">one-on-one personal training</a> pages for more detail.</p>"""),
             ("Private, one-on-one coaching", """
-<p>Some people simply do not enjoy busy gyms. One-on-one coaching means the whole session is about you: your technique, your pace, your goals. It also means sensitive topics like injuries, health conditions and confidence can be discussed openly and planned for properly.</p>"""),
+<p>Older Lavington clients and anyone managing an old injury usually start with <a href="{root}services/injury-prevention-rehab.html">injury prevention and rehabilitation</a> before moving into heavier work. Some people simply do not enjoy busy gyms. One-on-one coaching means the whole session is about you: your technique, your pace, your goals. It also means sensitive topics like injuries, health conditions and confidence can be discussed openly and planned for properly.</p>"""),
             ("Tips for staying fit in Lavington", """
 <ul class="ticks">
 <li>Walk the quieter residential roads in the early morning for easy daily movement.</li>

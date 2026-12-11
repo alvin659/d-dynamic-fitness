@@ -125,7 +125,7 @@ NEW_SERVICES = [
 </ul>"""),
             ("Safety first", """
 <p>Every session is controlled and supervised. Contact is never forced, and any partner work is introduced gradually with appropriate protective equipment. The goal is to train hard and come back next week, not to get hurt. If you have any injuries, tell your coach before your first session.</p>
-<p>MMA pairs naturally with <a href="{root}services/jeet-kune-do-martial-arts.html">Jeet Kune Do</a> for striking efficiency and <a href="{root}services/strength-conditioning.html">strength and conditioning</a> for power. Want striking without the clinch? Try <a href="{root}services/boxing-kickboxing-fitness.html">boxing and kickboxing fitness</a>.</p>"""),
+<p>Coming back from a knock? Spend a block on <a href="{root}services/injury-prevention-rehab.html">injury prevention and rehabilitation</a> first. MMA pairs naturally with <a href="{root}services/jeet-kune-do-martial-arts.html">Jeet Kune Do</a> for striking efficiency and <a href="{root}services/strength-conditioning.html">strength and conditioning</a> for power. Want striking without the clinch? Try <a href="{root}services/boxing-kickboxing-fitness.html">boxing and kickboxing fitness</a>.</p>"""),
             ("MMA training across Nairobi", """
 <p>We coach MMA and martial arts clients across the city, including <a href="{root}areas/parklands.html">Parklands</a> and <a href="{root}areas/kileleshwa.html">Kileleshwa</a>. Students, young professionals and families all train with us, so you will be in good company whatever your level.</p>"""),
         ],
@@ -146,7 +146,7 @@ NEW_SERVICES = [
         "icon": "dumbbell",
         "blurb": "Get fitter and stronger with free weights, machines and structured programmes for muscle and strength.",
         "title": "BEST Fitness Trainer Nairobi | Weight Training, Muscle Building & Fitness Programmes near me at D Dynamic Fitness",
-        "meta": "Fitness and weight training coach in Nairobi. Learn proper lifting technique, build muscle and get stronger with structured fitness programmes from coach Don Michael Ondiro.",
+        "meta": "Fitness and weight training coach in Nairobi. Learn proper lifting technique, build muscle and get stronger with a structured programme.",
         "h1": "Fitness Trainer in Nairobi: Weight Training & Muscle Building",
         "intro": [
             "Training in a gym without a plan wastes your membership. Machines you are not sure how to use, a crowded free-weights area and random workouts that never seem to change anything. Fitness training with D Dynamic Fitness fixes that.",
@@ -192,7 +192,7 @@ NEW_SERVICES = [
 <li><strong>Not eating enough protein</strong> to recover and build muscle.</li>
 </ul>"""),
             ("Gym training plus the rest of your week", """
-<p>Gym training combines well with other services. Add <a href="{root}services/calisthenics-training.html">calisthenics</a> for relative strength, <a href="{root}services/mobility-flexibility.html">mobility training</a> to lift in better positions, or <a href="{root}services/weight-loss-training.html">weight loss coaching</a> if fat loss is your main goal. We train fitness clients across Nairobi, including <a href="{root}areas/westlands.html">Westlands</a> and <a href="{root}areas/kilimani.html">Kilimani</a>.</p>"""),
+<p>Cannot always make a session? <a href="{root}services/online-training.html">Online training</a> gives you the same programme to follow on your own. Fitness training also combines well with <a href="{root}services/calisthenics-training.html">calisthenics</a> for relative strength, <a href="{root}services/mobility-flexibility.html">mobility training</a> to lift in better positions, or <a href="{root}services/weight-loss-training.html">weight loss coaching</a> if fat loss is your main goal. We train fitness clients across Nairobi, including <a href="{root}areas/westlands.html">Westlands</a> and <a href="{root}areas/kilimani.html">Kilimani</a>.</p>"""),
             ("Checklist for your first session", """
 <ul class="ticks">
 <li>Comfortable training clothes and supportive trainers</li>
@@ -218,7 +218,7 @@ NEW_SERVICES = [
         "icon": "flame",
         "blurb": "A realistic fat loss plan: coached training, daily movement and simple nutrition built around Kenyan food.",
         "title": "BEST Weight Loss Trainer Nairobi | Fat Loss Programmes, Body Transformation & Fitness Coaching near me at D Dynamic Fitness",
-        "meta": "Weight loss personal trainer in Nairobi. Lose fat and keep it off with coached workouts, simple nutrition guidance and accountability from coach Don Michael Ondiro.",
+        "meta": "Weight loss personal trainer in Nairobi. Lose fat and keep it off with coached workouts, simple nutrition guidance and weekly accountability.",
         "h1": "Weight Loss Trainer in Nairobi: Fat Loss Coaching",
         "intro": [
             "Losing weight is hard to keep up. Crash diets, endless cardio and 30-day challenges might move the scale for a while, but most people end up back where they started. Lasting fat loss needs a plan you can keep up.",
@@ -264,7 +264,7 @@ NEW_SERVICES = [
 <li>Sleep well, because poor sleep increases hunger and cravings.</li>
 <li>Focus on habits you can keep for years, not weeks.</li>
 </ul>
-<p>Weight loss clients often combine this programme with <a href="{root}services/personal-training.html">one-on-one personal training</a> or <a href="{root}services/group-fitness.html">group and partner sessions</a>. We coach clients across Nairobi, including <a href="{root}areas/lavington.html">Lavington</a> and <a href="{root}areas/kilimani.html">Kilimani</a>.</p>"""),
+<p>Not in Nairobi, or travelling often? <a href="{root}services/online-training.html">Online coaching</a> runs the same plan with weekly check-ins. Weight loss clients often combine this programme with <a href="{root}services/personal-training.html">one-on-one personal training</a> or <a href="{root}services/group-fitness.html">group and partner sessions</a>. We coach clients across Nairobi, including <a href="{root}areas/lavington.html">Lavington</a> and <a href="{root}areas/kilimani.html">Kilimani</a>.</p>"""),
         ],
         "faqs": [
             ("How fast can I lose weight?", "A healthy, sustainable rate for most people is around 0.5 to 1 kg per week. Faster loss is usually water and muscle, and tends to come back."),
@@ -282,7 +282,7 @@ NEW_SERVICES = [
         "icon": "group",
         "blurb": "Train with friends, family or colleagues: fun, coached small-group sessions that share the cost and the motivation.",
         "title": "BEST Group Fitness Classes Nairobi | Partner Training, Small Group & Corporate Fitness Sessions near me at D Dynamic Fitness",
-        "meta": "Small-group, partner and corporate fitness sessions in Nairobi. Train with friends or colleagues, share the cost and stay motivated with coach Don Michael Ondiro.",
+        "meta": "Small-group, partner and corporate fitness sessions in Nairobi. Train with friends or colleagues, share the cost and stay motivated.",
         "h1": "Group Fitness Classes in Nairobi: Partner & Small-Group Training",
         "intro": [
             "Training with other people helps. A partner or small group makes sessions more fun, keeps everyone accountable and makes professional coaching more affordable. You push a little harder when someone next to you is pushing too.",
@@ -376,7 +376,7 @@ NEW_SERVICES = [
             ("Aerobics for every level", """
 <p>Every movement has an easier and a harder option. Beginners start with low-impact versions and longer rests; regulars add jumps, speed and shorter rests. If you are new to exercise or managing a health condition, tell your coach so the session can be adjusted. For best results, combine cardio with <a href="{root}services/fitness-training.html">fitness and weight training</a> to keep muscle while you burn fat.</p>"""),
             ("Group aerobics and cardio", """
-<p>Cardio sessions work brilliantly in a group: the energy is contagious. Ask about <a href="{root}services/group-fitness.html">group and partner sessions</a> for friends, church groups or office teams. Aimed at fat loss? See our <a href="{root}services/weight-loss-training.html">weight loss programme</a>. We run cardio sessions for clients across Nairobi, including <a href="{root}areas/kilimani.html">Kilimani</a> and <a href="{root}areas/westlands.html">Westlands</a>.</p>"""),
+<p>Cardio needs almost no equipment, which makes it one of the easiest things to run as <a href="{root}services/online-training.html">online training</a>. It also works brilliantly in a group: the energy is contagious. Ask about <a href="{root}services/group-fitness.html">group and partner sessions</a> for friends, church groups or office teams. Aimed at fat loss? See our <a href="{root}services/weight-loss-training.html">weight loss programme</a>. We run cardio sessions for clients across Nairobi, including <a href="{root}areas/kilimani.html">Kilimani</a> and <a href="{root}areas/westlands.html">Westlands</a>.</p>"""),
             ("Tips for your first aerobics class", """
 <ul class="ticks">
 <li>Wear supportive trainers with good cushioning.</li>
@@ -437,7 +437,7 @@ NEW_SERVICES = [
 <li>Positive role model and structure.</li>
 </ul>"""),
             ("Sports fitness for young athletes", """
-<p>Teenagers playing football, rugby, basketball or athletics at school benefit hugely from learning to move, land and lift correctly. Age-appropriate <a href="{root}services/strength-conditioning.html">strength and conditioning</a> focuses on technique, bodyweight skills and injury prevention before heavy loads.</p>"""),
+<p>Teenagers playing football, rugby, basketball or athletics at school benefit hugely from learning to move, land and lift correctly, and from <a href="{root}services/injury-prevention-rehab.html">injury prevention work</a> before a growing body picks up a long-term problem. Age-appropriate <a href="{root}services/strength-conditioning.html">strength and conditioning</a> focuses on technique, bodyweight skills and injury prevention before heavy loads.</p>"""),
             ("Safety and supervision", """
 <p>Safety comes first in every session. Contact is controlled and supervised, equipment is age-appropriate, and parents are welcome to discuss any concerns. Sessions can be private, sibling or small-group, popular with families in <a href="{root}areas/kileleshwa.html">Kileleshwa</a> and <a href="{root}areas/lavington.html">Lavington</a>. Adults can join too in our <a href="{root}services/jeet-kune-do-martial-arts.html">Jeet Kune Do</a> and <a href="{root}services/group-fitness.html">family group sessions</a>.</p>"""),
         ],
@@ -457,7 +457,7 @@ NEW_SERVICES = [
         "icon": "laptop",
         "blurb": "Coached programmes, video form checks and weekly check-ins, wherever you are in the world.",
         "title": "BEST Online Personal Trainer Nairobi | Virtual Coaching, Remote Programmes & Video Form Checks near me at D Dynamic Fitness",
-        "meta": "Online personal training with Nairobi coach Don Michael Ondiro. A programme built for your goal and your equipment, video form checks and weekly check-ins, anywhere in the world.",
+        "meta": "Online personal training with Nairobi coach Don Ondiro. A programme built for your goal and equipment, video form checks and weekly check-ins.",
         "h1": "Online Personal Training with a Nairobi Coach",
         "intro": [
             "Not everyone can get to a session in person. Some clients travel for work, some have moved abroad, and some train at home or in a building gym with two machines and a bench. None of that has to stop your progress.",
@@ -532,7 +532,7 @@ NEW_SERVICES = [
         "icon": "shield",
         "blurb": "Train around old injuries, rebuild strength safely and stop the same problem coming back.",
         "title": "BEST Injury Prevention & Rehabilitation Training Nairobi | Return to Training Safely After Injury near me at D Dynamic Fitness",
-        "meta": "Injury prevention and rehabilitation training in Nairobi. Rebuild strength safely after injury and stop recurring problems, working alongside your physio, with coach Don Michael Ondiro.",
+        "meta": "Injury prevention and rehabilitation training in Nairobi. Rebuild strength safely after injury and stop the same problem coming back.",
         "h1": "Injury Prevention & Rehabilitation Training in Nairobi",
         "intro": [
             "Injuries are the most common reason people stop training. A back that goes once a year, a knee that complains on stairs, a shoulder that will not go overhead any more. Most people either push through and make it worse, or stop altogether and lose everything they built.",

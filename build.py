@@ -12,6 +12,7 @@ from urllib.parse import quote
 
 import content
 from content import CATEGORY_IMG, FAQS, GALLERY, IMG
+from content_depth import AREA_DEPTH, AREA_DEPTH2, SERVICE_DEPTH, SERVICE_DEPTH2
 from content_extra import AREA_EXTRA, SERVICE_EXTRA
 from content_more import ICONS, NEW_SERVICES, ORDER, VIDEO_CATEGORY, VIDEO_FOR, VIDEOS
 
@@ -55,6 +56,9 @@ _all = {s["slug"]: dict(s) for s in content.SERVICES + NEW_SERVICES}
 for slug, extra in SERVICE_EXTRA.items():
     _all[slug]["sections"] = list(_all[slug]["sections"]) + extra["sections"]
     _all[slug]["faqs"] = list(_all[slug]["faqs"]) + extra["faqs"]
+for slug, extra in list(SERVICE_DEPTH.items()) + list(SERVICE_DEPTH2.items()):
+    _all[slug]["sections"] = list(_all[slug]["sections"]) + extra["sections"]
+    _all[slug]["faqs"] = list(_all[slug]["faqs"]) + extra["faqs"]
 for k, v in CATEGORY_IMG.items():
     _all[k]["img"] = v
 SERVICES = [_all[k] for k in ORDER]
@@ -68,8 +72,8 @@ AREAS = []
 for a in content.AREAS:
     a = dict(a)
     a["services"] = a["services"] + [AREA_ADD[a["slug"]]]
-    a["sections"] = AREA_EXTRA[a["slug"]]["sections"]
-    a["faqs"] = a["faqs"] + AREA_EXTRA[a["slug"]]["faqs"]
+    a["sections"] = AREA_EXTRA[a["slug"]]["sections"] + AREA_DEPTH[a["slug"]]["sections"] + AREA_DEPTH2[a["slug"]]["sections"]
+    a["faqs"] = a["faqs"] + AREA_EXTRA[a["slug"]]["faqs"] + AREA_DEPTH[a["slug"]]["faqs"] + AREA_DEPTH2[a["slug"]]["faqs"]
     AREAS.append(a)
 
 def logo_img(root, cls="brand-mark"):
@@ -447,8 +451,8 @@ def page_home():
     root = ""
     title = (f"BEST Personal Trainer Nairobi | If you're looking for Fitness Training, MMA, Aerobics, Calisthenics & Jeet Kune Do near me, "
              f"{B['name']} with Coach {B['coach']} is the place to be")
-    meta = ("Certified personal trainer in Nairobi. Fitness and weight training, MMA, aerobics, boxing, calisthenics, weight loss "
-            "and kids martial arts with Coach Don Michael Ondiro. Book on WhatsApp.")
+    meta = ("Certified personal trainer in Nairobi. Fitness, MMA, aerobics, boxing, calisthenics and weight loss with Coach Don Ondiro, "
+            "in person or online.")
     general_faqs = FAQS[:5]
     showcase = ["fullbody", "martial", "pushup", "legday"]
     schema = [business_schema(), coach_schema(), website_schema(), faq_schema(general_faqs)] + [video_schema(k) for k in showcase] + [
@@ -601,7 +605,7 @@ def page_about():
 def page_services_index():
     root = "../"
     title = f"BEST Personal Training Services Nairobi | Fitness, MMA, Aerobics, Boxing, Calisthenics, Weight Loss & Kids Martial Arts near me | {B['name']}"
-    meta = "All training categories at D Dynamic Fitness in Nairobi: personal training, fitness, MMA, aerobics, Jeet Kune Do, boxing, calisthenics, weight loss, group and kids classes."
+    meta = "Every training category at D Dynamic Fitness in Nairobi: personal and online training, fitness, MMA, aerobics, Jeet Kune Do, boxing and calisthenics."
     crumbs = [("Home", ""), ("Training", "services/index.html")]
     schema = [business_schema(), breadcrumb_schema(crumbs),
               {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": abs_url(f"services/{s['slug']}.html"), "name": s["name"]} for i, s in enumerate(SERVICES)]}]
@@ -677,7 +681,7 @@ def page_service(s):
 def page_areas_index():
     root = "../"
     title = f"Areas We Serve | BEST Personal Trainer in Westlands, Kilimani, Kileleshwa, Lavington, Karen & Parklands, Nairobi | {B['name']}"
-    meta = "D Dynamic Fitness provides personal training, fitness, MMA and aerobics coaching across Nairobi: Westlands, Kilimani, Kileleshwa, Lavington, Karen and Parklands."
+    meta = "Personal training, fitness, MMA and aerobics coaching across Nairobi: Westlands, Kilimani, Kileleshwa, Lavington, Karen and Parklands."
     crumbs = [("Home", ""), ("Areas We Serve", "areas/index.html")]
     schema = [business_schema(), breadcrumb_schema(crumbs)]
     tiles = "".join(f"""<a class="area-tile" href="{a['slug']}.html"><h3>{a['name']}</h3><p>Near {a['landmarks']}</p><span>Personal training in {a['name']} &rarr;</span></a>""" for a in AREAS)
@@ -699,7 +703,7 @@ def page_area(a):
     crumbs = [("Home", ""), ("Areas We Serve", "areas/index.html"), (a["name"], path)]
     svcs = [SVC[k] for k in a["services"]]
     title = f"BEST Personal Trainer {a['name']} Nairobi | {svcs[0]['short']}, {svcs[3]['short']} & {svcs[1]['short']} near me | {B['name']}"
-    meta = f"Looking for a personal trainer in {a['name']}, Nairobi? Coach Don Michael Ondiro offers {svcs[0]['short'].lower()}, {svcs[3]['short'].lower()}, {svcs[1]['short'].lower()} and more near {a['landmarks'].split(',')[0]}."
+    meta = f"Personal trainer in {a['name']}, Nairobi. Coach Don offers {svcs[0]['short'].lower()} and {svcs[3]['short'].lower()} near {a['landmarks'].split(',')[0]}."
     faqs = a["faqs"] + [FAQS[3], FAQS[4]]
     vkey = AREA_VIDEO[a["slug"]]
     area_svc = {"@type": "Service", "name": f"Personal training in {a['name']}, Nairobi", "provider": {"@id": business_id()},
