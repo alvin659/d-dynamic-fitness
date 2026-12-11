@@ -3,7 +3,9 @@
 # Confirm with the client which services they actually offer and which areas they cover.
 
 IMG = {
-    "portrait": ("coach-don-kettlebell-fitness-nairobi.jpg", "Coach Don Michael Ondiro, personal trainer in Nairobi, holding a kettlebell in the gym", 900, 1200),
+    "portrait": ("coach-don-full-body-nairobi.jpg", "Coach Don Michael Ondiro, certified personal trainer in Nairobi, standing with a kettlebell in his gym", 900, 1600),
+    "standing": ("coach-don-standing-kettlebell-nairobi.jpg", "Coach Don Michael Ondiro holding a kettlebell at his gym in Nairobi", 900, 1600),
+    "kettlebell": ("coach-don-kettlebell-fitness-nairobi.jpg", "Coach Don Michael Ondiro holding a kettlebell during a fitness session in Nairobi", 900, 1200),
     "coach": ("coach-don-personal-trainer-nairobi.jpg", "Coach Don Michael Ondiro standing with a kettlebell on the gym turf in Nairobi", 900, 1200),
     "curl": ("fitness-weight-training-kettlebell-curl-nairobi.jpg", "Kettlebell curl during fitness and weight training in Nairobi", 900, 1200),
     "pt_img": ("personal-training-kettlebell-nairobi.jpg", "One-on-one personal training session with a kettlebell in Nairobi", 900, 1200),
@@ -23,20 +25,22 @@ IMG = {
     "lateral": ("lateral-lunge-athletic-legs-nairobi.jpg", "Lateral lunge for athletic legs in a Nairobi gym", 900, 1200),
     "footwork": ("martial-arts-footwork-nairobi.jpg", "Martial arts footwork drill in Nairobi", 900, 1200),
     "lunge": ("dumbbell-lunge-leg-training-nairobi.jpg", "Dumbbell lunge leg training in Nairobi", 900, 1200),
+    "partner_img": ("partner-training-session-nairobi.jpg", "Two people training together in a Nairobi gym", 900, 1200),
     "backext": ("back-extension-warm-up-nairobi.jpg", "Back extension warm-up on the gym turf in Nairobi", 900, 1200),
     "barbell": ("barbell-back-squat-nairobi.jpg", "Barbell back squat during a strength session in a Nairobi gym", 900, 1200),
     "splits": ("splits-flexibility-coach-don-nairobi.jpg", "Coach Don Michael Ondiro in a full side split between two boxes in a Nairobi gym", 900, 1200),
     "stance": ("fighting-stance-coach-don-nairobi.jpg", "Coach Don in a fighting stance in a Nairobi gym", 900, 1200),
 }
 
-GALLERY = ["portrait", "barbell", "splits", "kick", "curl", "squat", "mma_img", "pushup", "coach", "lunge", "row", "stance", "splitsq",
+GALLERY = ["portrait", "standing", "kettlebell", "barbell", "splits", "group_img", "wl_img", "kick", "curl", "squat", "mma_img", "pushup", "coach", "lunge", "row", "stance", "splitsq",
            "aerobics_img", "boxing_img", "deadlift", "lateral", "footwork", "wl_img", "mobility", "backext", "pt_img"]
 
 # Main image for each training category
 CATEGORY_IMG = {
     "personal-training": "pt_img", "fitness-training": "curl", "mma-training": "mma_img", "aerobics-cardio": "aerobics_img",
     "jeet-kune-do-martial-arts": "kick", "boxing-kickboxing-fitness": "boxing_img", "calisthenics-training": "pushup",
-    "weight-loss-training": "wl_img", "strength-conditioning": "barbell", "group-fitness": "group_img",
+    "weight-loss-training": "lunge", "strength-conditioning": "barbell", "injury-prevention-rehab": "backext",
+    "online-training": "coach", "group-fitness": "partner_img",
     "kids-teens-fitness": "kids_img", "mobility-flexibility": "splits",
 }
 
@@ -196,14 +200,14 @@ SERVICES = [
     },
     {
         "slug": "strength-conditioning",
-        "name": "Strength & Performance Coaching",
+        "name": "Sport Performance, Strength & Conditioning",
         "short": "Strength & Conditioning",
         "kw": "strength and conditioning coach Nairobi",
         "img": "core",
         "blurb": "Athlete-style strength and conditioning for sport, performance and getting strong.",
-        "title": "BEST Strength and Conditioning Coach Nairobi | Performance Training for Athletes & Sports Fitness near me at D Dynamic Fitness",
-        "meta": "Strength and conditioning coach in Nairobi. Performance training for athletes, footballers and active adults: power, speed, strength and injury resilience.",
-        "h1": "Strength & Conditioning Coach in Nairobi",
+        "title": "BEST Sport Performance, Strength & Conditioning Coach Nairobi | Athletic Performance Training & Sports Fitness near me at D Dynamic Fitness",
+        "meta": "Sport performance, strength and conditioning coach in Nairobi. Performance training for athletes, footballers and active adults: power, speed, strength and injury resilience.",
+        "h1": "Sport Performance, Strength & Conditioning in Nairobi",
         "intro": [
             "Strength and conditioning is how athletes prepare their bodies for sport: more power, more speed, more endurance and fewer injuries. You do not need to be a professional athlete to benefit from training like one.",
             "Don Michael Ondiro is a certified fitness and performance coach. At D Dynamic Fitness, performance coaching combines barbell and dumbbell strength work, calisthenics, plyometrics and conditioning into one plan.",
@@ -392,11 +396,11 @@ AREAS = [
 # ---------------------------------------------------------------- general FAQs
 FAQS = [
     ("Who is the coach at D Dynamic Fitness?", "D Dynamic Fitness is run by Don Michael Ondiro, a certified fitness and performance coach in Nairobi who also trains in Jeet Kune Do and MMA. He holds a BA in Economics."),
-    ("Where in Nairobi do you train clients?", "D Dynamic Fitness works with clients across Nairobi, including Westlands, Kilimani, Kileleshwa, Lavington, Karen and Parklands. Message on WhatsApp with your location to confirm."),
-    ("What services do you offer?", "One-on-one personal training, fitness and weight training, MMA training, aerobics and cardio classes, Jeet Kune Do, boxing and kickboxing fitness, calisthenics, weight loss coaching, strength and conditioning, group and partner classes, kids and teens fitness, and mobility training."),
+    ("Where in Nairobi do you train clients?", "D Dynamic Fitness works with clients across Nairobi, including Westlands, Kilimani, Kileleshwa, Lavington, Karen and Parklands. Online coaching is available anywhere in the world. Message on WhatsApp with your location to confirm."),
+    ("What services do you offer?", "One-on-one personal training, online training, fitness and weight training, MMA, aerobics and cardio, Jeet Kune Do, boxing and kickboxing, calisthenics, weight loss coaching, sport performance and strength and conditioning, injury prevention and rehabilitation, group and partner classes, kids and teens fitness, and mobility training."),
     ("I'm a complete beginner. Is that okay?", "Yes. Every programme starts with an assessment and is built from your current fitness level. Beginners are very welcome."),
     ("How do I book a session?", "Tap the WhatsApp or Call button on any page, or use the contact form. Tell us your goal, location and preferred times, and we will reply to arrange your first session."),
-    ("Do you offer online coaching?", "Ask on WhatsApp about remote programmes and check-ins if you can't train in person."),
+    ("Do you offer online coaching?", "Yes. Online clients get a programme built for their goal and equipment, video form checks and weekly check-ins, anywhere in the world. See the online training page."),
     ("What should I bring to my first session?", "Comfortable training clothes, trainers, a water bottle and a towel. For boxing or martial arts, bring hand wraps if you have them."),
     ("How much does training cost?", "Rates depend on the service, number of sessions and location. Contact D Dynamic Fitness for current prices and package options."),
 ]

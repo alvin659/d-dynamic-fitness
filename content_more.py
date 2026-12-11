@@ -50,6 +50,8 @@ VIDEO_FOR = {
     "weight-loss-training": ["fullbody", "pushup_orig"],
     "strength-conditioning": ["barbell_squat", "legday", "athletic"],
     "group-fitness": ["pushup_orig", "tricep"],
+    "online-training": ["fullbody", "legday"],
+    "injury-prevention-rehab": ["backday", "splits"],
     "kids-teens-fitness": ["martial"],
     "mobility-flexibility": ["splits", "splits_edit", "legday", "athletic"],
 }
@@ -62,9 +64,10 @@ VIDEO_CATEGORY = {
 }
 
 # Display order of all categories (existing + new)
-ORDER = ["personal-training", "fitness-training", "mma-training", "aerobics-cardio", "jeet-kune-do-martial-arts",
-         "boxing-kickboxing-fitness", "calisthenics-training", "weight-loss-training", "strength-conditioning",
-         "group-fitness", "kids-teens-fitness", "mobility-flexibility"]
+ORDER = ["personal-training", "online-training", "fitness-training", "mma-training", "aerobics-cardio",
+         "jeet-kune-do-martial-arts", "boxing-kickboxing-fitness", "calisthenics-training", "weight-loss-training",
+         "strength-conditioning", "injury-prevention-rehab", "group-fitness", "kids-teens-fitness",
+         "mobility-flexibility"]
 
 NEW_SERVICES = [
     {
@@ -445,6 +448,157 @@ NEW_SERVICES = [
             ("Can parents watch?", "Yes. Parents are welcome, and we are happy to talk through progress after sessions."),
         ],
     },
+    {
+        "slug": "online-training",
+        "name": "Online Personal Training",
+        "short": "Online Training",
+        "kw": "online personal trainer Nairobi",
+        "img": "coach",
+        "icon": "laptop",
+        "blurb": "Coached programmes, video form checks and weekly check-ins, wherever you are in the world.",
+        "title": "BEST Online Personal Trainer Nairobi | Virtual Coaching, Remote Programmes & Video Form Checks near me at D Dynamic Fitness",
+        "meta": "Online personal training with Nairobi coach Don Michael Ondiro. A programme built for your goal and your equipment, video form checks and weekly check-ins, anywhere in the world.",
+        "h1": "Online Personal Training with a Nairobi Coach",
+        "intro": [
+            "Not everyone can get to a session in person. Some clients travel for work, some have moved abroad, and some train at home or in a building gym with two machines and a bench. None of that has to stop your progress.",
+            "Online training gives you the same coaching without the commute. You get a programme built around your goal and the equipment you actually have, video form checks so Coach Don can see how you move, and a plan that changes as you get stronger.",
+        ],
+        "sections": [
+            ("How online training works", """
+<ol>
+<li><strong>Intake call:</strong> your goal, your training history, any injuries, how many days you can train and what equipment you can reach.</li>
+<li><strong>Your programme:</strong> written out exercise by exercise, with sets, reps and the weight or progression to aim for.</li>
+<li><strong>You train:</strong> on your own schedule, following the plan.</li>
+<li><strong>Form checks:</strong> film a set on your phone and send it over. Don tells you what to fix.</li>
+<li><strong>Weekly check-in:</strong> what went well, what hurt, what to change. The next week is adjusted from your answers.</li>
+</ol>"""),
+            ("What you get", """
+<ul>
+<li><strong>A written programme</strong> that progresses week by week, not a generic PDF.</li>
+<li><strong>Exercise guidance</strong> so you know how each movement should feel, not just what it is called.</li>
+<li><strong>Video form checks</strong> on the lifts that matter most.</li>
+<li><strong>Weekly check-ins</strong> on WhatsApp to keep you accountable.</li>
+<li><strong>Simple nutrition guidance</strong> built around the food available where you live.</li>
+<li><strong>Programme changes</strong> when travel, work or a niggle gets in the way.</li>
+</ul>"""),
+            ("Train with what you have", """
+<p>Your programme is written for your actual set-up, not an imaginary gym. Tell Don what you can reach and he builds around it.</p>
+<table>
+<thead><tr><th>What you have</th><th>What we can build</th></tr></thead>
+<tbody>
+<tr><td>Nothing but floor space</td><td>Calisthenics, mobility, conditioning, martial arts drills</td></tr>
+<tr><td>A pull-up bar and bands</td><td>Full upper body strength and skill progressions</td></tr>
+<tr><td>One kettlebell or a pair of dumbbells</td><td>Complete full body strength programmes</td></tr>
+<tr><td>A commercial gym</td><td>Barbell strength, machines, full performance training</td></tr>
+</tbody>
+</table>"""),
+            ("Who online training suits", """
+<ul>
+<li>Clients who travel for work and keep losing their routine.</li>
+<li>Kenyans living abroad who want a coach who understands them.</li>
+<li>People training in a small apartment or building gym.</li>
+<li>Shift workers who cannot commit to a fixed session time.</li>
+<li>In-person clients who want a plan for the days between sessions.</li>
+</ul>
+<p>Based in the city and able to meet? <a href="{root}services/personal-training.html">One-on-one personal training</a> is still the fastest way to learn technique. Many clients do both: a session in person, then online coaching for the rest of the week.</p>"""),
+            ("Why form checks matter", """
+<p>The biggest risk with training alone is drilling a bad pattern until it becomes a habit, or an injury. A ten second clip of your squat or your deadlift tells a coach almost everything: where your weight sits, whether your back holds position, whether you are rushing the lowering phase.</p>
+<p>Send the clip, get the fix, retrain the pattern. It is the closest thing to having Don standing next to you.</p>"""),
+            ("Online or in person", """
+<table>
+<thead><tr><th></th><th>Online</th><th>In person</th></tr></thead>
+<tbody>
+<tr><td>Best for</td><td>Consistency, flexibility, travel</td><td>Technique, accountability, intensity</td></tr>
+<tr><td>Schedule</td><td>Train whenever suits you</td><td>Booked session times</td></tr>
+<tr><td>Coaching</td><td>Written plan plus video feedback</td><td>Live correction every rep</td></tr>
+<tr><td>Location</td><td>Anywhere in the world</td><td>Across <a href="{root}areas/index.html">Nairobi</a></td></tr>
+</tbody>
+</table>"""),
+        ],
+        "faqs": [
+            ("Can I train online if I live outside Kenya?", "Yes. Online clients train from anywhere. Check-ins happen on WhatsApp, so the time difference is not a problem."),
+            ("What equipment do I need for online training?", "Whatever you have. Programmes are written around your set-up, and a complete plan can be built with no equipment at all."),
+            ("How do we stay in touch?", "WhatsApp for your programme, form check clips and weekly check-ins."),
+            ("How much does online training cost?", "It depends on how closely you want to be coached. Message D Dynamic Fitness on WhatsApp for current online rates."),
+            ("Can I switch between online and in person?", "Yes. Many Nairobi clients train in person once or twice a week and follow the online plan the rest of the week."),
+        ],
+    },
+    {
+        "slug": "injury-prevention-rehab",
+        "name": "Injury Prevention & Rehabilitation Training",
+        "short": "Injury Prevention",
+        "kw": "injury rehabilitation training Nairobi",
+        "img": "backext",
+        "icon": "shield",
+        "blurb": "Train around old injuries, rebuild strength safely and stop the same problem coming back.",
+        "title": "BEST Injury Prevention & Rehabilitation Training Nairobi | Return to Training Safely After Injury near me at D Dynamic Fitness",
+        "meta": "Injury prevention and rehabilitation training in Nairobi. Rebuild strength safely after injury and stop recurring problems, working alongside your physio, with coach Don Michael Ondiro.",
+        "h1": "Injury Prevention & Rehabilitation Training in Nairobi",
+        "intro": [
+            "Injuries are the most common reason people stop training. A back that goes once a year, a knee that complains on stairs, a shoulder that will not go overhead any more. Most people either push through and make it worse, or stop altogether and lose everything they built.",
+            "There is a middle path. Coach Don Michael Ondiro is a certified fitness and performance coach, not a physiotherapist or a doctor. He does not diagnose or treat injuries. What he does is build the strength, mobility and movement quality around the problem, following whatever your physio or doctor has already told you.",
+        ],
+        "sections": [
+            ("Who this is for", """
+<ul>
+<li>You have been discharged by a physio and do not know what to do next.</li>
+<li>An old injury flares up every time you train hard.</li>
+<li>You want to start training but you are nervous about your back, knees or shoulders.</li>
+<li>You keep picking up the same niggle in your sport.</li>
+<li>You sit all day and have the aches that come with it.</li>
+</ul>"""),
+            ("Where we stop and your physio starts", """
+<p>This is the most important thing on this page. If you are in pain, have a recent injury, or something is getting worse, see a doctor or physiotherapist first. They diagnose. They treat. A coach does not.</p>
+<p>Once you have that diagnosis and clearance to train, Don takes over the strength side. If your physio has given you exercises or restrictions, bring them to your first session and your programme is built around them. He is happy to follow their guidance, and to stay out of their lane.</p>"""),
+            ("What a session covers", """
+<ul>
+<li><strong>Movement assessment:</strong> how you squat, hinge, push, pull and balance, and where it breaks down.</li>
+<li><strong>Loading what is weak:</strong> most recurring injuries are a strength problem somewhere nearby.</li>
+<li><strong>Mobility where you are stiff:</strong> often the joint above or below the one that hurts.</li>
+<li><strong>Single leg and single arm work</strong> to even out the side you have been favouring.</li>
+<li><strong>Core and trunk control</strong> so your spine is braced under load.</li>
+<li><strong>Technique</strong> on everything, because bad positions under load are how most gym injuries happen.</li>
+</ul>"""),
+            ("Common problem areas", """
+<table>
+<thead><tr><th>Area</th><th>What usually sits behind it</th><th>What we build</th></tr></thead>
+<tbody>
+<tr><td>Lower back</td><td>Weak glutes and trunk, stiff hips, poor hinge technique</td><td>Hip hinge pattern, glute strength, carries, trunk control</td></tr>
+<tr><td>Knees</td><td>Weak quads and glutes, poor single leg control, stiff ankles</td><td>Split squats, step-ups, controlled lowering, ankle mobility</td></tr>
+<tr><td>Shoulders</td><td>Stiff upper back, weak upper back muscles, overhead pressing with no prep</td><td>Rows, scapular control, thoracic mobility, graded pressing</td></tr>
+<tr><td>Hamstrings</td><td>Sprinting or kicking without the strength to back it up</td><td>Romanian deadlifts, Nordic curls, gradual speed exposure</td></tr>
+<tr><td>Ankles</td><td>Old sprains that never got rehabbed properly</td><td>Balance work, calf strength, hopping progressions</td></tr>
+</tbody>
+</table>"""),
+            ("Returning to training in stages", """
+<p>The fastest way back is rarely the quickest. Pushing straight to your old weights is how people re-injure the same thing twice. Programmes move through clear stages, and you only move up when the current stage is comfortable.</p>
+<ol>
+<li><strong>Tolerate:</strong> easy range, light load, nothing that provokes symptoms.</li>
+<li><strong>Load:</strong> build strength through the full range you can control.</li>
+<li><strong>Challenge:</strong> heavier work, single leg or single arm, trunk under load.</li>
+<li><strong>Speed and impact:</strong> jumping, sprinting and striking, added last.</li>
+<li><strong>Return:</strong> back to full training, with the prevention work kept in.</li>
+</ol>"""),
+            ("Prevention: keeping it from coming back", """
+<p>Once you are back, the work that got you there becomes the work that keeps you there. Most clients keep two or three of their rehab exercises in the warm-up permanently. It costs ten minutes a week and it is the difference between one bad episode and a recurring problem.</p>
+<p>This pairs naturally with <a href="{root}services/mobility-flexibility.html">mobility and flexibility training</a> and with <a href="{root}services/strength-conditioning.html">sport performance and strength work</a> once you are cleared for full loading.</p>"""),
+            ("Training around a problem, not through it", """
+<ul class="ticks">
+<li>Tell your coach about every injury, operation and medication at the assessment.</li>
+<li>Sharp pain means stop. Discomfort and effort are different things.</li>
+<li>A session can always be changed. A sore shoulder does not cancel leg day.</li>
+<li>Sleep and food do more for recovery than any exercise.</li>
+<li>Progress is measured in what you can do again, not just in kilos.</li>
+</ul>"""),
+        ],
+        "faqs": [
+            ("Can you treat my injury?", "No. Coach Don is a fitness and performance coach, not a physiotherapist or a doctor. See a medical professional for diagnosis and treatment first, then he builds your strength back around their advice."),
+            ("Do I need clearance from a doctor before starting?", "For a recent injury, an operation or anything getting worse, yes. For an old niggle that has settled, tell your coach about it at the assessment and the programme is built around it."),
+            ("Will you work with my physiotherapist?", "Yes. Bring their exercises and restrictions to your first session and your training is planned to fit alongside them."),
+            ("I have a bad back. Is training safe for me?", "For most people, well coached strength training is one of the better things they can do for a history of back pain. It is planned carefully, starts light and progresses only when you are comfortable."),
+            ("How long before I can train normally again?", "It depends on the injury and how long it has been there. Programmes move in stages and you progress when the current stage feels easy, not on a fixed calendar."),
+        ],
+    },
 ]
 
 # Icons for each service card (inline SVG paths, 24x24 viewBox)
@@ -459,6 +613,8 @@ ICONS = {
     "weight-loss-training": "M12 2s6 5 6 11a6 6 0 0 1-12 0c0-3 2-5 2-5s0 3 2 4c0-5 2-10 2-10Zm0 12c-1 1-2 2-2 3.5a2 2 0 0 0 4 0c0-1.5-1-2.5-2-3.5Z",
     "group-fitness": "M8 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm8 1a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM2 20v-3a5 5 0 0 1 10 0v3H2Zm12 0v-3c0-1.3-.4-2.5-1-3.5a4 4 0 0 1 9 2.5v4h-8Z",
     "mobility-flexibility": "M12 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM4 8h16v2h-6v4l3 7h-2.2L12 15l-2.8 6H7l3-7v-4H4V8Z",
+    "online-training": "M4 5h16a1 1 0 0 1 1 1v9H3V6a1 1 0 0 1 1-1Zm1 2v6h14V7H5ZM2 16h20v2a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-2Zm8-7.5 4 2.5-4 2.5v-5Z",
+    "injury-prevention-rehab": "M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm1 6v3h3v2h-3v3h-2v-3H8v-2h3V8h2Z",
     "aerobics-cardio": "M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11Zm-5-10h2.5l1.5-2.5 2 5 1.5-2.5H17v-1.5h-3.2l-.8 1.4-2-5-2.3 3.6H7V11Z",
     "kids-teens-fitness": "M9 3a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Zm7 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM5 21v-6l-1-1 2-5h6l2 5-1 1v6h-2.5v-5h-3v5H5Zm10 0v-4l-1-1 1.2-4h3.6L20 16l-1 1v4h-4Z",
 }

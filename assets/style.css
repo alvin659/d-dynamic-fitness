@@ -432,3 +432,26 @@ h2{font-size:clamp(1.45rem,3vw,2.2rem)}
 .bf-note{margin:0;text-align:center;font-size:.82rem;color:var(--muted)}
 @media (max-width:960px){.book-grid{grid-template-columns:1fr;gap:30px}}
 @media (max-width:640px){.bf-row{grid-template-columns:1fr}.book-card{padding:20px}.chip span{padding:9px 13px}}
+
+/* hero stats: a number plus two text claims */
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:22px;align-items:start}
+.hero-stats li{font-size:.84rem;line-height:1.45;color:var(--muted)}
+.hero-stats b{display:block;font:800 2rem/1.1 var(--display);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:7px}
+.hero-stats b.t{font-size:1.02rem;line-height:1.25}
+@media (max-width:960px){.hero-stats{gap:18px}}
+@media (max-width:640px){
+  .hero-stats{grid-template-columns:1fr;gap:14px;max-width:420px}
+  .hero-stats b{font-size:1.5rem;margin-bottom:3px}
+  .hero-stats b.t{font-size:.97rem}
+  .hero-stats li{font-size:.82rem}
+}
+
+/* full-length portrait of the coach, shown whole */
+.duo-a img{aspect-ratio:9/16;width:74%;object-fit:cover}
+.duo-b{width:46%}
+.duo-b img{aspect-ratio:3/4}
+.portrait-full{margin:0}
+.portrait-full img{width:100%;max-width:430px;height:auto;border-radius:var(--radius)}
+/* never crop a head off the top of a photo */
+.cat-media img,.svc-hero-img img,.side-img img,.split-media img,.gallery img{object-position:center top}
+@media (max-width:640px){.duo-a img{width:80%}.duo-b{width:44%}}

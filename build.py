@@ -206,7 +206,8 @@ def service_schema(s):
         "serviceType": s["short"],
         "description": s["meta"],
         "provider": {"@id": business_id()},
-        "areaServed": [{"@type": "City", "name": "Nairobi"}] + [{"@type": "Place", "name": f"{a['name']}, Nairobi"} for a in AREAS],
+        "areaServed": ([{"@type": "Place", "name": "Worldwide"}] if s["slug"] == "online-training"
+                       else [{"@type": "City", "name": "Nairobi"}] + [{"@type": "Place", "name": f"{a['name']}, Nairobi"} for a in AREAS]),
         "image": abs_url("images/" + IMG[s["img"]][0]),
         "url": abs_url(f"services/{s['slug']}.html"),
     }
@@ -218,6 +219,12 @@ def jsonld(nodes):
 
 
 # ---------------------------------------------------------------- layout
+def social_title(t):
+    """Share-card title: friendlier than the SEO <title>, which leads with BEST."""
+    first = re.sub(r"^BEST\s+", "Specialized ", t.split(" | ")[0].strip())
+    return first if B["name"].lower() in first.lower() else f"{first} | {B['name']}"
+
+
 def head(title, meta, path, root, schema_nodes, og_img=None):
     canonical = abs_url(path)
     og_url = abs_url("images/" + IMG[og_img][0]) if og_img else abs_url("assets/og-image.jpg")
@@ -237,12 +244,12 @@ def head(title, meta, path, root, schema_nodes, og_img=None):
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_KE">
 <meta property="og:site_name" content="{B['name']}">
-<meta property="og:title" content="{escape(title)}">
+<meta property="og:title" content="{escape(social_title(title))}">
 <meta property="og:description" content="{escape(meta)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{og_url}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{escape(title)}">
+<meta name="twitter:title" content="{escape(social_title(title))}">
 <meta name="twitter:description" content="{escape(meta)}">
 <meta name="twitter:image" content="{og_url}">
 <meta name="theme-color" content="#04101a">
@@ -460,9 +467,13 @@ def page_home():
   <div class="hero-copy">
    <p class="eyebrow">Certified Fitness &amp; Performance Coach &middot; Nairobi</p>
    <h1>Personal Trainer in Nairobi</h1>
-   <p class="lead">Personal training, fitness, MMA, aerobics and martial arts with Coach {B['coach']}. One coach, a plan built for you, and sessions that move you forward every week.</p>
+   <p class="lead">Personal training, fitness, MMA, aerobics and martial arts with Coach {B['coach']}. In person across Nairobi or online wherever you are, with a plan built for you.</p>
    <div class="hero-btns"><a class="btn" href="#book">Book a Session</a><a class="btn btn-ghost" href="#categories">See Training</a></div>
-   <ul class="hero-stats"><li><b>12</b> training categories</li><li><b>6</b> Nairobi areas</li><li><b>JKD</b> &amp; MMA trained</li></ul>
+   <ul class="hero-stats">
+    <li><b>{len(SERVICES)}</b><span>specialized training areas</span></li>
+    <li><b class="t">In-Person &amp; Virtual Training</b><span>Across Nairobi, with online options for international and travelling clients</span></li>
+    <li><b class="t">Martial Arts Trained</b><span>JKD &amp; MMA</span></li>
+   </ul>
   </div>
   <div class="hero-media">
    <div class="phone"><video autoplay muted loop playsinline preload="metadata" poster="videos/athletic-legs-workout-nairobi.jpg" aria-label="Coach Don leg workout"><source src="videos/hero-loop-vertical.mp4" type="video/mp4"></video></div>
@@ -472,25 +483,11 @@ def page_home():
 </section>
 {marquee()}
 
-<section class="section" id="categories">
- <div class="wrap">
-  <div class="section-head split-head"><div><p class="eyebrow">Training Categories</p><h2>Fitness, MMA, Aerobics &amp; More in Nairobi</h2></div><p>Pick a goal. Each one has its own plan and videos.</p></div>
-  <div class="cat-grid">{cards}</div>
- </div>
-</section>
-
-<section class="section alt">
- <div class="wrap">
-  <div class="section-head split-head"><div><p class="eyebrow">Watch</p><h2>Coach Don in Action</h2></div><a class="btn btn-ghost" href="videos.html">All videos</a></div>
-  <div class="reel-row">{vids}</div>
- </div>
-</section>
-
 <section class="section">
  <div class="wrap split">
   <div class="duo">
    <div class="duo-a">{img_tag('portrait', root)}</div>
-   <div class="duo-b">{img_tag('curl', root)}</div>
+   <div class="duo-b">{img_tag('kettlebell', root)}</div>
   </div>
   <div>
    <p class="eyebrow">Your Coach</p>
@@ -500,6 +497,20 @@ def page_home():
    <ul class="ticks"><li>Certified fitness and performance coach</li><li>Jeet Kune Do and MMA</li><li>Fitness, calisthenics and conditioning</li></ul>
    <a class="btn btn-ghost" href="about.html">About Don</a>
   </div>
+ </div>
+</section>
+
+<section class="section alt" id="categories">
+ <div class="wrap">
+  <div class="section-head split-head"><div><p class="eyebrow">Training Categories</p><h2>Fitness, MMA, Aerobics &amp; More</h2></div><p>Pick a goal. Each one has its own plan and videos.</p></div>
+  <div class="cat-grid">{cards}</div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="wrap">
+  <div class="section-head split-head"><div><p class="eyebrow">Watch</p><h2>Coach Don in Action</h2></div><a class="btn btn-ghost" href="videos.html">All videos</a></div>
+  <div class="reel-row">{vids}</div>
  </div>
 </section>
 
@@ -548,7 +559,7 @@ def page_about():
 <section class="page-hero"><div class="wrap"><h1>About Coach {B['coach']}</h1><p class="lead">Certified personal trainer in Nairobi. Martial artist. Life in and around fitness.</p></div></section>
 <section class="section">
  <div class="wrap split">
-  <div class="split-media">{img_tag('portrait', root)}</div>
+  <figure class="portrait-full">{img_tag('portrait', root)}</figure>
   <div>
    <h2>Who is Don Michael Ondiro?</h2>
    <p>Don Michael Ondiro is the coach behind {B['name']}. He is a certified fitness and performance coach, trains in Jeet Kune Do and leisure MMA, and holds a BA in Economics. He describes himself first as God-fearing, and his faith shows in the discipline and care he brings to coaching.</p>
