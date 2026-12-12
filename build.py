@@ -470,7 +470,7 @@ def page_home():
  <div class="wrap hero-grid">
   <div class="hero-copy">
    <p class="eyebrow">Certified Fitness &amp; Performance Coach &middot; Nairobi</p>
-   <h1>Personal Trainer in Nairobi</h1>
+   <h1>Specialized Personal Trainer in Nairobi</h1>
    <p class="lead">Personal training, fitness, MMA, aerobics and martial arts with Coach {B['coach']}. In person across Nairobi or online wherever you are, with a plan built for you.</p>
    <div class="hero-btns"><a class="btn" href="#book">Book a Session</a><a class="btn btn-ghost" href="#categories">See Training</a></div>
    <ul class="hero-stats">
