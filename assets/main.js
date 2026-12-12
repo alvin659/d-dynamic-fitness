@@ -44,6 +44,38 @@
     document.querySelectorAll('video').forEach(function (o) { if (o !== e.target && !o.muted) o.pause(); });
   }, true);
 
+  // Tap-to-play videos. Two problems on a phone: nothing is loaded until you
+  // tap, and buffering looks identical to a video that is simply broken.
+  var vids = [].slice.call(document.querySelectorAll('.vid video'));
+  if (vids.length) {
+    // Fetch the header only once a video is near the screen, so a page with a
+    // dozen videos does not cost a dozen requests on a mobile connection.
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          if (en.target.preload === 'none') en.target.preload = 'metadata';
+          io.unobserve(en.target);
+        });
+      }, { rootMargin: '400px 0px' });
+      vids.forEach(function (v) { io.observe(v); });
+    } else {
+      vids.forEach(function (v) { v.preload = 'metadata'; });
+    }
+
+    // Spinner while it buffers, so a tap always looks like something happened.
+    vids.forEach(function (v) {
+      var fig = v.parentNode;
+      function busy(on) { if (fig && fig.classList) fig.classList.toggle('loading', on); }
+      v.addEventListener('play', function () { if (v.readyState < 3) busy(true); });
+      v.addEventListener('waiting', function () { busy(true); });
+      v.addEventListener('stalled', function () { busy(true); });
+      ['playing', 'pause', 'error', 'ended', 'canplay'].forEach(function (ev) {
+        v.addEventListener(ev, function () { busy(false); });
+      });
+    });
+  }
+
   // Booking form: validate, then open WhatsApp with the booking filled in (no backend needed)
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   var today = new Date();

@@ -455,3 +455,9 @@ h2{font-size:clamp(1.45rem,3vw,2.2rem)}
 /* never crop a head off the top of a photo */
 .cat-media img,.svc-hero-img img,.side-img img,.split-media img,.gallery img{object-position:center top}
 @media (max-width:640px){.duo-a img{width:80%}.duo-b{width:44%}}
+
+/* buffering spinner, so tapping play never looks like nothing happened */
+.vid.loading::after{content:"";position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;animation:vspin .8s linear infinite;pointer-events:none;z-index:3}
+.vid.loading::before{content:"";position:absolute;inset:0;background:rgba(4,16,26,.35);border-radius:16px;pointer-events:none;z-index:2}
+@keyframes vspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.vid.loading::after{animation-duration:2.4s}}
